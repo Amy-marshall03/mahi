@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahi · Design mockups</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F5F5;font-family:Inter,system-ui,sans-serif;color:#414042}
+a{color:#414042}a:hover{color:#3F7A1C}
+.wrap{max-width:960px;margin:0 auto;padding:48px 16px;display:flex;flex-direction:column;gap:32px}
+.brand{display:flex;align-items:center;gap:2px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:28px;letter-spacing:-.5px}
+.tag{font-size:14px;font-weight:600;color:#3F7A1C}
+h1{margin:0;font-family:'Space Grotesk',sans-serif;font-size:32px;line-height:1.15}
+h2{margin:0 0 12px;font-size:13px;font-weight:600;color:#5E5D60;text-transform:uppercase;letter-spacing:.06em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{text-decoration:none;background:#FFFFFF;border:1px solid #E3E3E3;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:4px;min-height:44px}
+.card:hover{border-color:#3F7A1C}
+.card b{font-size:16px}
+.card span{font-size:13px;color:#5E5D60}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div style="display:flex;flex-direction:column;gap:4px">
+    <div class="brand" role="img" aria-label="Mahi"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#78C043"></rect><path d="M8 31V17l6-7 6 7 6-7 6 7v14" fill="none" stroke="#414042" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span aria-hidden="true">ahi</span></div>
+    <div class="tag">Good mahi, sorted.</div>
+  </div>
+  <h1>Design mockups</h1><p style="margin:0;color:#5E5D60">Clickable screens from the original design. The working demo is at <a href="index.html">the home page</a>.</p>
+  <section>
+    <h2>Customer app</h2>
+    <div class="grid">
+      <a class="card" href="customer-home.html"><b>1 · Customer home</b><span>Search, services, active job</span></a>
+      <a class="card" href="post-a-job.html"><b>2 · Post a job</b><span>Step 2 of 4, job details</span></a>
+      <a class="card" href="compare-quotes.html"><b>3 · Compare quotes</b><span>3 quotes side by side</span></a>
+    </div>
+  </section>
+  <section>
+    <h2>Tradie app</h2>
+    <div class="grid">
+      <a class="card" href="tradie-job-feed.html"><b>4 · Tradie job feed</b><span>New jobs near you</span></a>
+      <a class="card" href="tradie-quote-builder.html"><b>5 · Tradie quote builder</b><span>Line items, GST, send</span></a>
+    </div>
+  </section>
+  <section>
+    <h2>Property manager portal</h2>
+    <div class="grid">
+      <a class="card" href="pm-dashboard.html"><b>6 · Property manager dashboard</b><span>Jobs, approvals, recurring services</span></a>
+    </div>
+  </section>
+</div>
+</body>
+</html>

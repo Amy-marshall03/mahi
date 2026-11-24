@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Mahi Test App</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+/* Layout: phone-width app column for customers and tradies, a wide portal for property managers. One role switch on top for testing. */
+:root{
+  --bg:#F5F5F5; --surface:#FFFFFF; --ink:#414042; --muted:#5E5D60; --line:#E3E3E3; --field:#CCCCCC;
+  --green:#78C043; --green-ink:#3F7A1C; --green-soft:#EEF6E8; --on-green:#414042;
+  --dark:#414042; --on-dark:#FFFFFF; --on-dark-muted:#D6D6D6;
+  --ok-bg:#E3F0E8; --ok-fg:#1E5A35; --warn-bg:#FDEBDD; --warn-fg:#8A2E07; --neutral-bg:#F1F2F4; --neutral-fg:#4A494C;
+  --display:'Space Grotesk',Inter,system-ui,sans-serif; --text:Inter,system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1C1D1C; --surface:#262726; --ink:#EDEDEC; --muted:#B3B2B5; --line:#3A3B3A; --field:#555655;
+  --green:#78C043; --green-ink:#9AD46B; --green-soft:#2C3A24; --on-green:#1F201F;
+  --dark:#323332; --on-dark:#FFFFFF; --on-dark-muted:#C9C9C9;
+  --ok-bg:#20382A; --ok-fg:#9FDDB5; --warn-bg:#47291A; --warn-fg:#F7BD98; --neutral-bg:#333433; --neutral-fg:#D2D2D4;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1C1D1C; --surface:#262726; --ink:#EDEDEC; --muted:#B3B2B5; --line:#3A3B3A; --field:#555655;
+  --green:#78C043; --green-ink:#9AD46B; --green-soft:#2C3A24; --on-green:#1F201F;
+  --dark:#323332; --on-dark:#FFFFFF; --on-dark-muted:#C9C9C9;
+  --ok-bg:#20382A; --ok-fg:#9FDDB5; --warn-bg:#47291A; --warn-fg:#F7BD98; --neutral-bg:#333433; --neutral-fg:#D2D2D4;
+  color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--text);font-size:15px;line-height:1.4}
+*{box-sizing:border-box}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:var(--ink)}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
+.num{font-variant-numeric:tabular-nums}
+
+.topbar{background:var(--dark);color:var(--on-dark);padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.topbar-in{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.logo{display:inline-flex;align-items:center;gap:2px;font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:-.5px}
+.roles{display:flex;gap:4px;background:rgba(255,255,255,.1);border-radius:999px;padding:4px}
+.roles button{border:0;background:transparent;color:var(--on-dark);border-radius:999px;padding:8px 12px;min-height:36px;font-size:13px;font-weight:600;cursor:pointer}
+.roles button[aria-pressed="true"]{background:#FFFFFF;color:#414042}
+.notice{max-width:1200px;margin:10px auto 0;font-size:13px;background:var(--green-soft);color:var(--ink);border-radius:10px;padding:10px 12px}
+
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 100px}
+.col{max-width:440px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.wide{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+
+.eyebrow{font-size:13px;font-weight:600;color:var(--green-ink)}
+.lede{margin:0;color:var(--muted)}
+.label{font-size:13px;font-weight:600;color:var(--muted)}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label,.legend{font-size:14px;font-weight:600}
+.input{height:48px;border-radius:12px;border:1px solid var(--field);padding:0 14px;background:var(--surface);width:100%}
+textarea.input{height:auto;padding:10px 14px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.svc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 6px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer;min-height:44px}
+.svc:hover{border-color:var(--green-ink)}
+.svc svg{color:var(--green-ink)}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.card.strong{border:2px solid var(--ink)}
+.card-dark{background:var(--dark);color:var(--on-dark);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.row.top{align-items:flex-start}
+.meta{font-size:12px;color:var(--muted)}
+.title{font-weight:700;font-size:17px}
+.sub{font-size:14px;color:var(--muted)}
+.foot{border-top:1px solid var(--line);padding-top:10px}
+.price{font-family:var(--display);font-weight:700;font-size:22px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:10px;padding:0 16px;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;border:0;background:var(--green);color:var(--on-green)}
+.btn.ghost{background:var(--surface);border:1px solid var(--field);color:var(--ink);font-weight:600}
+.btn.block{width:100%;height:52px;font-size:16px;border-radius:12px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.back{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:22px;border:0;background:transparent;cursor:pointer;flex-shrink:0}
+.head{display:flex;align-items:center;gap:8px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;border-radius:999px;border:1px solid var(--field);background:var(--surface);padding:0 14px;font-size:14px;font-weight:600;cursor:pointer}
+.chip[aria-pressed="true"]{border:2px solid var(--ink);background:var(--green-soft)}
+.pill{font-size:12px;font-weight:600;border-radius:6px;padding:4px 8px;white-space:nowrap}
+.pill.ok{background:var(--ok-bg);color:var(--ok-fg)}
+.pill.warn{background:var(--warn-bg);color:var(--warn-fg)}
+.pill.neutral{background:var(--neutral-bg);color:var(--neutral-fg)}
+.pill.dark{background:var(--ink);color:var(--bg)}
+.avatar{width:44px;height:44px;border-radius:22px;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+
+.lines{border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.line{display:grid;grid-template-columns:minmax(0,1fr) 110px 36px;gap:8px;padding:12px;border-bottom:1px solid var(--line);align-items:center}
+.line:last-child{border-bottom:0}
+.line .input{height:40px;border-radius:8px;padding:0 10px}
+.line .stack{display:flex;flex-direction:column;gap:6px;min-width:0}
+.x{width:36px;height:36px;border-radius:18px;border:0;background:transparent;cursor:pointer;color:var(--muted)}
+.totals{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+
+.empty{border:2px dashed var(--field);border-radius:16px;padding:20px;text-align:center;color:var(--muted);display:flex;flex-direction:column;gap:10px;align-items:center}
+.info{display:flex;gap:10px;align-items:flex-start;background:var(--green-soft);border-radius:12px;padding:12px;font-size:13px}
+
+.tabbar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));z-index:5}
+.tabbar-in{max-width:440px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:64px}
+.tabbar a{text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:var(--muted)}
+.tabbar a[aria-current="page"]{color:var(--green-ink);font-weight:700}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat.hl{border:2px solid var(--green-ink)}
+.stat b{display:block;font-family:var(--display);font-size:30px}
+.tablebox{overflow-x:auto}
+table{width:100%;min-width:720px;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--muted);font-size:12px;font-weight:600;padding:10px 8px;border-bottom:1px solid var(--line)}
+td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;font-weight:600;font-size:14px;z-index:9;max-width:calc(100% - 32px)}
+.list{display:flex;flex-direction:column;gap:12px}
+.home-top{display:flex;flex-direction:column;gap:18px}
+@media (max-width:380px){.grid3{gap:8px}.line{grid-template-columns:minmax(0,1fr) 92px 36px}}
+/* Phone: tradie filters scroll sideways in one row; dashboard numbers sit two by two. */
+@media (max-width:640px){
+  .chips.scroll{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}
+  .chips.scroll .chip{flex-shrink:0}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .stat{padding:14px}
+  .stat b{font-size:24px}
+}
+/* Desktop: the menu moves to the top, lists sit side by side, forms stay a readable width. */
+@media (min-width:900px){
+  .wrap{padding-block:28px 48px}
+  .col{max-width:1040px}
+  .col.narrow{max-width:640px}
+  .grid3{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:16px;align-items:start}
+  .tabbar{position:sticky;top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line);padding-bottom:0}
+  .tabbar-in{max-width:1040px;height:52px;display:flex!important;gap:8px}
+  .tabbar a{flex-direction:row;gap:8px;font-size:14px;padding:0 14px;border-bottom:3px solid transparent}
+  .tabbar a[aria-current="page"]{border-bottom-color:var(--green)}
+  .home-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end}
+  .toast{bottom:32px}
+}
+@media (prefers-reduced-motion:no-preference){.btn,.svc,.chip{transition:background .15s,border-color .15s}}
+</style>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="logo" role="img" aria-label="Mahi"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#78C043"></rect><path d="M8 31V17l6-7 6 7 6-7 6 7v14" fill="none" stroke="#414042" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span aria-hidden="true">ahi</span></div>
+    <div class="roles" role="group" aria-label="Test as">
+      <button id="role-customer" data-role="customer" aria-pressed="true">Customer</button>
+      <button id="role-tradie" data-role="tradie" aria-pressed="false">Tradie</button>
+      <button id="role-pm" data-role="pm" aria-pressed="false">Property manager</button>
+    </div>
+  </div>
+  <div class="notice" id="offline" hidden>Demo version: what you post here is saved on this device only, so other people won't see it. Use the Customer, Tradie and Property manager buttons to try every side yourself.</div>
+</header>
+
+<nav class="tabbar" id="tabbar" aria-label="Main"><div class="tabbar-in" id="tabs"></div></nav>
+<main class="wrap" id="app" aria-live="polite"></main>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(() => {
+const TRADES = [
+  {name:"Painting", icon:'<rect x="3" y="3" width="14" height="6" rx="1"></rect><path d="M17 6h3v5h-8v3"></path><path d="M12 14v7"></path>', scope:["Walls","Ceilings","Doors & trims","Windows","Exterior","Gib repairs"]},
+  {name:"Building", icon:'<path d="M3 21l9-9"></path><path d="M12.5 4.5l7 7-3 3-7-7z"></path>', scope:["Decks","Framing","Doors & windows","Fences","Renovation","Repairs"]},
+  {name:"Bathrooms", icon:'<path d="M4 12h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"></path><path d="M6 12V5a2 2 0 0 1 4 0"></path>', scope:["Full renovation","Tiling","Waterproofing","Vanity","Shower","Toilet"]},
+  {name:"Plumbing", icon:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"></path>', scope:["Leak","Hot water","Taps","Drains","Toilet","Gas"]},
+  {name:"Electrical", icon:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"></path>', scope:["Power points","Lighting","Smoke alarms","Switchboard","Heat pump","Safety check"]},
+  {name:"Gibstopping", icon:'<path d="M3 12h18"></path><path d="M3 6h18"></path><path d="M3 18h18"></path>', scope:["Patch","Full stop","Ceiling","Water damage","Cornice"]},
+  {name:"Cleaning", icon:'<path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"></path>', scope:["End of tenancy","Windows","Carpets","Builders clean","Regular"]},
+  {name:"Gardening", icon:'<path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 16-9 0 12-4 16-9 16z"></path><path d="M4 20c4-4 7-7 10-9"></path>', scope:["Lawns","Hedges","Green waste","Planting","Gutters"]},
+  {name:"Handyman", icon:'<path d="M14.7 6.3a4 4 0 0 0 5 5L12 19l-3 1-1-3 7.7-7.7"></path><path d="M14.7 6.3L17 4"></path>', scope:["Odd jobs","Assembly","Hanging","Small repairs","Locks"]},
+];
+const MAX_QUOTES = 5, GST = 0.15;
+const ICON = {
+  back:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>',
+  home:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>',
+  jobs:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8"></path><path d="M8 12h8"></path><path d="M8 16h5"></path></svg>',
+  plus:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>',
+  search:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>',
+  shield:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"></path></svg>',
+  x:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg>',
+};
+
+// ---------- state ----------
+const S = { db:null, user:null, me:null, jobs:[], quotes:[], ready:false, role:"customer", draft:null, feedTrade:"All", search:"" };
+const store = { get(k,d){ try{ const v=localStorage.getItem("mahi:"+k); return v==null?d:JSON.parse(v);}catch(e){return d;} },
+                set(k,v){ try{ localStorage.setItem("mahi:"+k, JSON.stringify(v)); }catch(e){} } };
+S.role = store.get("role","customer");
+
+// ---------- helpers ----------
+const $ = s => document.querySelector(s);
+function h(tag, attrs, ...kids){
+  const el = document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs||{})){
+    if (v==null || v===false) continue;
+    if (k==="class") el.className=v;
+    else if (k==="html") el.innerHTML=v; // static icon markup only
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v===true?"":v);
+  }
+  for (const c of kids.flat()){ if (c==null||c===false) continue; el.append(c.nodeType?c:document.createTextNode(String(c))); }
+  return el;
+}
+const money = n => "$" + (Math.round(n*100)/100).toLocaleString("en-NZ",{minimumFractionDigits:0,maximumFractionDigits:0});
+const money2 = n => "$" + (Math.round(n*100)/100).toLocaleString("en-NZ",{minimumFractionDigits:2,maximumFractionDigits:2});
+const newId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+function ago(t){ const m=Math.round((Date.now()-t)/60000); if(m<1)return"just now"; if(m<60)return m+" min ago"; const hr=Math.round(m/60); if(hr<24)return hr+(hr===1?" hr ago":" hrs ago"); const d=Math.round(hr/24); return d===1?"yesterday":d+" days ago"; }
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.hidden=false; clearTimeout(toast.t); toast.t=setTimeout(()=>t.hidden=true,2600); }
+const tradeOf = name => TRADES.find(t=>t.name===name) || TRADES[TRADES.length-1];
+const quotesFor = id => S.quotes.filter(q=>q.jobId===id).sort((a,b)=>a.total-b.total);
+const initials = s => (s||"?").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join("");
+const safeSeg = s => String(s||"anon").replace(/[^A-Za-z0-9_-]/g,"");
+function jobStatus(j){
+  const n = quotesFor(j.id).length;
+  if (j.status==="booked") return {text:"Booked", cls:"ok"};
+  if (n===0) return {text:"Waiting for quotes", cls:"neutral"};
+  return {text:n+(n===1?" quote in":" quotes in"), cls:"warn"};
+}
+async function names(ids){ if(!S.user) return {}; try{ return await S.user.profiles([...new Set(ids.filter(Boolean))]); }catch(e){ return {}; } }
+
+// ---------- routing ----------
+function go(hash){ if (location.hash==="#"+hash) render(); else location.hash = hash; window.scrollTo(0,0); }
+function setRole(r){ S.role=r; store.set("role",r); go(r==="customer"?"home":r==="tradie"?"feed":"pm"); }
+document.querySelectorAll(".roles button").forEach(b=>b.addEventListener("click",()=>setRole(b.dataset.role)));
+window.addEventListener("hashchange", render);
+
+function tabs(){
+  const box=$("#tabs"); box.textContent="";
+  const r=(location.hash||"").slice(1);
+  const items = S.role==="customer"
+    ? [["home","Home",ICON.home],["post","Post a job",ICON.plus],["myjobs","My jobs",ICON.jobs]]
+    : S.role==="tradie" ? [["feed","Find jobs",ICON.search],["myquotes","My quotes",ICON.jobs]] : [];
+  $("#tabbar").hidden = S.role==="pm";
+  const list = items;
+  box.style.gridTemplateColumns = `repeat(${list.length},minmax(0,1fr))`;
+  for (const [k,label,icon] of list){
+    const a=h("a",{href:"#"+k, html:icon}); a.append(label);
+    if (r===k || (k==="home"&&!r)) a.setAttribute("aria-current","page");
+    box.append(a);
+  }
+}
+
+function render(){
+  document.querySelectorAll(".roles button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.role===S.role));
+  const r=(location.hash||"").slice(1);
+  const app=$("#app"); app.textContent="";
+  let view;
+  if (r.startsWith("quotes-")) view = viewQuotes(r.slice(7));
+  else if (r.startsWith("quote-")) view = viewBuilder(r.slice(6));
+  else if (r==="post") view = viewPost();
+  else if (r==="myjobs") view = viewMyJobs();
+  else if (r==="feed") view = viewFeed();
+  else if (r==="myquotes") view = viewMyQuotes();
+  else if (r==="pm") view = viewPM();
+  else view = S.role==="tradie" ? viewFeed() : S.role==="pm" ? viewPM() : viewHome();
+  app.append(view);
+  tabs();
+}
+
+function loading(){ return h("div",{class:"empty"},"Loading jobs…"); }
+
+// ---------- customer: home ----------
+function viewHome(){
+  const col=h("div",{class:"col"});
+  const search=h("input",{id:"search",class:"input",type:"search",placeholder:"e.g. deck, repaint, leaking tap",value:S.search,
+    oninput:e=>{S.search=e.target.value; drawGrid();}});
+  col.append(h("div",{class:"home-top"},
+    h("div",{style:"display:flex;flex-direction:column;gap:6px"},
+      h("div",{class:"eyebrow"},"Good mahi, sorted."),
+      h("h1",{style:"font-size:clamp(28px,4vw,40px);line-height:1.1"},"What needs doing?"),
+      h("p",{class:"lede"},"Post a job and get up to 5 quotes from licence-checked tradies in Auckland.")),
+    h("div",{class:"field"},h("label",{for:"search",class:"label"},"Search a service"),search)));
+  const grid=h("div",{class:"grid3"});
+  function drawGrid(){
+    grid.textContent="";
+    const q=S.search.trim().toLowerCase();
+    const list=TRADES.filter(t=>!q || t.name.toLowerCase().includes(q) || t.scope.some(s=>s.toLowerCase().includes(q)));
+    for (const t of list){
+      const b=h("button",{class:"svc",type:"button",onclick:()=>startPost(t.name)});
+      b.innerHTML=`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${t.icon}</svg>`;
+      b.append(t.name); grid.append(b);
+    }
+    if (!list.length) grid.append(h("button",{class:"svc",type:"button",style:"grid-column:1/-1",onclick:()=>startPost("Handyman",S.search)},"Not listed? Post it as a handyman job"));
+  }
+  drawGrid(); col.append(grid);
+  const mine=S.jobs.filter(j=>j.postedBy===S.me?.id);
+  if (!S.ready && S.db) col.append(loading());
+  else if (mine.length){
+    const j=mine[0], st=jobStatus(j);
+    col.append(h("div",{class:"card-dark"},
+      h("div",{class:"row"},h("div",{style:"font-size:13px;font-weight:600;color:var(--on-dark-muted)"},"Your latest job"),
+        h("span",{class:"pill",style:"background:#FFFFFF;color:#414042"},st.text)),
+      h("div",{style:"font-size:17px;font-weight:700"},`${j.title}, ${j.suburb}`),
+      h("a",{class:"btn",href:"#quotes-"+j.id,style:"align-self:flex-start"}, j.status==="booked"?"See booking":"Compare quotes")));
+  }
+  return col;
+}
+function startPost(trade, title){ S.draft={trade, title:title||"", suburb:"", scope:[], condition:"Some wear and tear", when:"Within 2 weeks", budget:"Not sure", notes:""}; go("post"); }
+
+// ---------- customer: post a job ----------
+function viewPost(){
+  if (!S.draft) S.draft={trade:"Painting",title:"",suburb:"",scope:[],condition:"Some wear and tear",when:"Within 2 weeks",budget:"Not sure",notes:""};
+  const d=S.draft, t=tradeOf(d.trade);
+  const col=h("div",{class:"col narrow"});
+  col.append(h("div",{class:"head"},
+    h("button",{class:"back",type:"button","aria-label":"Back",html:ICON.back,onclick:()=>go("home")}),
+    h("div",{},h("div",{class:"label"},"New job"),h("h1",{style:"font-size:22px"},"Post a job"))));
+  const form=h("form",{style:"display:flex;flex-direction:column;gap:18px",onsubmit:submit});
+  const trade=h("select",{id:"p-trade",class:"input",onchange:e=>{d.trade=e.target.value; d.scope=[]; render();}},
+    TRADES.map(x=>h("option",{value:x.name,selected:x.name===d.trade},x.name)));
+  form.append(h("div",{class:"field"},h("label",{for:"p-trade"},"Trade"),trade));
+  form.append(h("div",{class:"field"},h("label",{for:"p-title"},"What needs doing?"),
+    h("input",{id:"p-title",class:"input",required:true,maxlength:"80",placeholder:"e.g. Repaint 2 bedrooms, walls and ceilings",value:d.title,oninput:e=>d.title=e.target.value})));
+  form.append(h("div",{class:"field"},h("label",{for:"p-suburb"},"Suburb"),
+    h("input",{id:"p-suburb",class:"input",required:true,maxlength:"40",placeholder:"e.g. Mt Eden",value:d.suburb,oninput:e=>d.suburb=e.target.value})));
+  const chips=h("div",{class:"chips"});
+  for (const s of t.scope){
+    const on=d.scope.includes(s);
+    chips.append(h("button",{type:"button",class:"chip","aria-pressed":String(on),onclick:e=>{
+      d.scope = d.scope.includes(s)? d.scope.filter(x=>x!==s) : [...d.scope,s];
+      e.currentTarget.setAttribute("aria-pressed", String(d.scope.includes(s)));}},s));
+  }
+  form.append(h("fieldset",{style:"border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px"},h("legend",{class:"legend",style:"padding:0;margin-bottom:8px"},"What's included?"),chips));
+  const sel=(id,label,key,opts)=>h("div",{class:"field"},h("label",{for:id},label),
+    h("select",{id,class:"input",onchange:e=>d[key]=e.target.value},opts.map(o=>h("option",{selected:o===d[key]},o))));
+  form.append(sel("p-cond","Condition","condition",["Good","Some wear and tear","Poor, needs repairs"]));
+  form.append(h("div",{class:"two"},
+    sel("p-when","When","when",["ASAP","Within 2 weeks","Within a month","Flexible"]),
+    sel("p-budget","Budget","budget",["Not sure","Under $1k","$1k–$5k","$5k–$20k","$20k+"])));
+  form.append(h("div",{class:"field"},h("label",{for:"p-notes"},"Anything else tradies should know?"),
+    h("textarea",{id:"p-notes",class:"input",rows:"3",maxlength:"600",placeholder:"Access, parking, pets, tenants…",oninput:e=>d.notes=e.target.value},d.notes)));
+  form.append(h("button",{class:"btn block",type:"submit",disabled:!S.db},"Post job"));
+  col.append(form);
+  async function submit(e){
+    e.preventDefault();
+    if (!S.db) return;
+    const id=newId("j");
+    const job={id,trade:d.trade,title:d.title.trim(),suburb:d.suburb.trim(),scope:d.scope,condition:d.condition,when:d.when,budget:d.budget,notes:d.notes.trim(),
+      status:"open",postedBy:S.me?.id||null,createdAt:Date.now()};
+    try{ await S.db.doc("jobs/"+id).set(job); S.draft=null; toast("Job posted. Tradies can quote now."); go("quotes-"+id); }
+    catch(err){ toast(err?.code==="quota_exceeded"?"The test database is full. Old jobs need clearing before new ones can be added.":"Couldn't post the job. Check your connection and try again."); }
+  }
+  return col;
+}
+
+// ---------- customer: my jobs ----------
+function viewMyJobs(){
+  const col=h("div",{class:"col"});
+  col.append(h("h1",{style:"font-size:26px"},"My jobs"));
+  if (!S.ready && S.db){ col.append(loading()); return col; }
+  const mine=S.jobs.filter(j=>j.postedBy===S.me?.id);
+  if (!mine.length){ col.append(h("div",{class:"empty"},"You haven't posted a job yet.",h("a",{class:"btn",href:"#post"},"Post a job"))); return col; }
+  const list=h("div",{class:"list"}); col.append(list);
+  for (const j of mine){
+    const st=jobStatus(j);
+    list.append(h("a",{class:"card",href:"#quotes-"+j.id,style:"text-decoration:none"},
+      h("div",{class:"row meta"},h("span",{},`${j.trade} · ${ago(j.createdAt)}`),h("span",{class:"pill "+st.cls},st.text)),
+      h("div",{class:"title"},j.title),h("div",{class:"sub"},j.suburb)));
+  }
+  return col;
+}
+
+// ---------- customer: compare quotes ----------
+function viewQuotes(id){
+  const col=h("div",{class:"col"});
+  const j=S.jobs.find(x=>x.id===id);
+  const back=h("button",{class:"back",type:"button","aria-label":"Back",html:ICON.back,onclick:()=>go(S.role==="pm"?"pm":"myjobs")});
+  if (!j){ col.append(h("div",{class:"head"},back,h("h1",{style:"font-size:22px"},"Job")), S.ready?h("div",{class:"empty"},"This job has been removed."):loading()); return col; }
+  const qs=quotesFor(id), mine=j.postedBy===S.me?.id;
+  col.append(h("div",{class:"head"},back,h("div",{},
+    h("h1",{style:"font-size:21px"}, j.status==="booked"?"Booked":qs.length? `${qs.length} ${qs.length===1?"quote":"quotes"} received`:"Waiting for quotes"),
+    h("div",{class:"sub"},`${j.title} · ${j.suburb}`))));
+  if (!qs.length) col.append(h("div",{class:"empty"},"Tradies see your job in their feed now. Quotes show up here as they come in, up to 5.",
+    h("span",{class:"meta"},"Testing on your own? Switch to Tradie at the top and quote on it.")));
+  const lowest = qs.length>1 ? qs[0].id : null;
+  const list=h("div",{class:"list"}); col.append(list);
+  const draw = async () => {
+    const ps = await names(qs.map(q=>q.tradieId));
+    for (const q of qs){
+      const accepted = j.acceptedQuote===q.id;
+      const dim = j.status==="booked" && !accepted;
+      const card=h("div",{class:"card"+(accepted||(!j.acceptedQuote&&q.id===lowest)?" strong":""),style:dim?"opacity:.6":""});
+      const who = q.business || ps[q.tradieId]?.name || "Tradie";
+      card.append(h("div",{class:"row top"},
+        h("div",{style:"display:flex;gap:10px;align-items:center;min-width:0"},h("div",{class:"avatar"},initials(who)),
+          h("div",{style:"min-width:0"},h("div",{style:"font-weight:700;font-size:16px"},who),
+            ps[q.tradieId]?.name && q.business ? h("div",{class:"meta"},ps[q.tradieId].name):null)),
+        accepted?h("span",{class:"pill ok"},"Accepted"):(q.id===lowest&&!j.acceptedQuote?h("span",{class:"pill dark"},"Lowest price"):null)));
+      if (q.creds?.length) card.append(h("div",{class:"chips",style:"gap:6px"},q.creds.map(c=>h("span",{class:"pill ok"},"✓ "+c))));
+      card.append(h("div",{class:"sub"},q.lines.map(l=>l.label).filter(Boolean).join(" · ")));
+      if (q.note) card.append(h("div",{style:"font-size:14px"},`“${q.note}”`));
+      card.append(h("div",{class:"row foot",style:"align-items:flex-end"},
+        h("div",{},h("div",{class:"meta"},"Start"),h("div",{style:"font-weight:600;font-size:14px"},[q.start,q.duration].filter(Boolean).join(" · ")||"To confirm")),
+        h("div",{style:"text-align:right"},h("div",{class:"price num"},money(q.total)),h("div",{class:"meta num"},money(q.subtotal)+" + GST"))));
+      if (mine && j.status!=="booked") card.append(h("button",{class:"btn",type:"button",onclick:()=>accept(j,q)},"Accept quote"));
+      list.append(card);
+    }
+    if (qs.length) col.append(h("div",{class:"info",html:ICON.shield},h("div",{},"Payments aren't switched on in this test version. Accepting a quote books the job and lets the tradie know.")));
+  };
+  draw();
+  return col;
+}
+async function accept(j,q){
+  try{ await S.db.doc("jobs/"+j.id).update({status:"booked",acceptedQuote:q.id,bookedAt:Date.now()}); toast("Quote accepted. The job is booked."); }
+  catch(e){ toast("Couldn't accept the quote. Try again."); }
+}
+
+// ---------- tradie: feed ----------
+function viewFeed(){
+  const col=h("div",{class:"col"});
+  col.append(h("div",{class:"card-dark",style:"gap:14px"},
+    h("div",{},h("div",{style:"font-size:13px;color:var(--on-dark-muted)"},"Mahi for Tradies"),h("h1",{style:"font-size:24px"},"New jobs near you")),
+    h("div",{class:"chips scroll"},["All",...TRADES.map(t=>t.name)].map(name=>h("button",{type:"button",class:"chip",
+      style:S.feedTrade===name?"background:#FFFFFF;color:#414042;border:0":"background:transparent;color:var(--on-dark);border-color:rgba(255,255,255,.4)",
+      "aria-pressed":String(S.feedTrade===name),onclick:()=>{S.feedTrade=name;render();}},name)))));
+  col.append(h("div",{class:"meta",style:"font-size:13px"},"No pay-per-lead. Quote on as many jobs as you like."));
+  if (!S.ready && S.db){ col.append(loading()); return col; }
+  const open=S.jobs.filter(j=>j.status==="open" && (S.feedTrade==="All"||j.trade===S.feedTrade));
+  if (!open.length) col.append(h("div",{class:"empty"},S.feedTrade==="All"?"No open jobs yet. When a customer posts one, it appears here straight away.":`No open ${S.feedTrade.toLowerCase()} jobs right now.`,
+    h("span",{class:"meta"},"Testing on your own? Switch to Customer at the top and post one.")));
+  const list=h("div",{class:"list"}); col.append(list);
+  for (const j of open){
+    const qs=quotesFor(j.id), myQ=qs.find(q=>q.tradieId===S.me?.id), full=qs.length>=MAX_QUOTES && !myQ;
+    list.append(h("div",{class:"card"},
+      h("div",{class:"row meta"},h("span",{},`${j.trade} · ${ago(j.createdAt)}`), j.postedBy===S.me?.id?h("span",{class:"pill neutral"},"Your job"):null),
+      h("div",{class:"title"},j.title),
+      j.scope?.length?h("div",{class:"chips",style:"gap:6px"},j.scope.map(s=>h("span",{class:"pill neutral"},s))):null,
+      h("div",{class:"sub"},[j.suburb,j.condition,j.when,j.budget!=="Not sure"?"Budget "+j.budget:null].filter(Boolean).join(" · ")),
+      j.notes?h("div",{style:"font-size:14px"},j.notes):null,
+      h("div",{class:"row foot"},h("div",{class:"meta",style:"font-size:13px"},myQ?`You quoted ${money(myQ.total)}`:`${qs.length} of ${MAX_QUOTES} quotes in`),
+        full?h("span",{class:"pill neutral"},"Full"):h("a",{class:"btn"+(myQ?" ghost":""),href:"#quote-"+j.id},myQ?"Edit quote":"Quote"))));
+  }
+  return col;
+}
+
+// ---------- tradie: my quotes ----------
+function viewMyQuotes(){
+  const col=h("div",{class:"col"});
+  col.append(h("h1",{style:"font-size:26px"},"My quotes"));
+  if (!S.ready && S.db){ col.append(loading()); return col; }
+  const mine=S.quotes.filter(q=>q.tradieId===S.me?.id).sort((a,b)=>b.createdAt-a.createdAt);
+  if (!mine.length){ col.append(h("div",{class:"empty"},"You haven't sent a quote yet.",h("a",{class:"btn",href:"#feed"},"Find jobs"))); return col; }
+  const list=h("div",{class:"list"}); col.append(list);
+  for (const q of mine){
+    const j=S.jobs.find(x=>x.id===q.jobId);
+    const st = !j?{text:"Job removed",cls:"neutral"} : j.acceptedQuote===q.id?{text:"You won it",cls:"ok"} : j.status==="booked"?{text:"Went to someone else",cls:"neutral"}:{text:"Waiting on customer",cls:"warn"};
+    list.append(h("div",{class:"card"},
+      h("div",{class:"row meta"},h("span",{},j?`${j.trade} · ${j.suburb}`:""),h("span",{class:"pill "+st.cls},st.text)),
+      h("div",{class:"row"},h("div",{class:"title"},j?j.title:"Removed job"),h("div",{class:"price num",style:"font-size:18px"},money(q.total))),
+      j&&j.status==="open"?h("a",{class:"btn ghost",href:"#quote-"+j.id,style:"align-self:flex-start"},"Edit quote"):null));
+  }
+  return col;
+}
+
+// ---------- tradie: quote builder ----------
+function viewBuilder(jobId){
+  const col=h("div",{class:"col narrow"});
+  const j=S.jobs.find(x=>x.id===jobId);
+  const back=h("button",{class:"back",type:"button","aria-label":"Back",html:ICON.back,onclick:()=>go("feed")});
+  if (!j){ col.append(h("div",{class:"head"},back,h("h1",{style:"font-size:22px"},"Your quote")), S.ready?h("div",{class:"empty"},"This job has been removed."):loading()); return col; }
+  const existing=S.quotes.find(q=>q.jobId===jobId && q.tradieId===S.me?.id);
+  const prof=store.get("tradie",{business:"",creds:""});
+  const q = existing ? JSON.parse(JSON.stringify(existing)) : {
+    business:prof.business, creds:prof.creds?prof.creds.split(",").map(s=>s.trim()).filter(Boolean):[],
+    lines:[{label:"Labour",detail:"",amount:""},{label:"Materials",detail:"",amount:""}], start:"", duration:"", note:""};
+  col.append(h("div",{class:"head"},back,h("div",{},h("h1",{style:"font-size:21px"},existing?"Edit your quote":"Your quote"),h("div",{class:"sub"},`${j.title} · ${j.suburb}`))));
+  const form=h("form",{style:"display:flex;flex-direction:column;gap:16px",onsubmit:send});
+  form.append(h("div",{class:"field"},h("label",{for:"b-biz"},"Business name"),
+    h("input",{id:"b-biz",class:"input",required:true,maxlength:"60",placeholder:"e.g. Reid Property Services",value:q.business,oninput:e=>q.business=e.target.value})));
+  form.append(h("div",{class:"field"},h("label",{for:"b-creds"},"Licences and memberships ",h("span",{style:"font-weight:400;color:var(--muted)"},"(comma separated)")),
+    h("input",{id:"b-creds",class:"input",maxlength:"120",placeholder:"e.g. LBP, Master Painters, Insured",value:(q.creds||[]).join(", "),
+      oninput:e=>q.creds=e.target.value.split(",").map(s=>s.trim()).filter(Boolean)})));
+  const linesBox=h("div",{class:"lines"}), totals=h("div",{class:"totals"});
+  const calc=()=>{ const sub=q.lines.reduce((a,l)=>a+(parseFloat(l.amount)||0),0); return {sub,gst:sub*GST,total:sub*(1+GST)}; };
+  function drawTotals(){
+    const t=calc(); totals.textContent="";
+    totals.append(h("div",{class:"row",style:"font-size:14px"},h("span",{},"Subtotal (excl. GST)"),h("span",{class:"num",style:"font-weight:600"},money2(t.sub))),
+      h("div",{class:"row",style:"font-size:14px"},h("span",{},"GST 15%"),h("span",{class:"num",style:"font-weight:600"},money2(t.gst))),
+      h("div",{class:"row",style:"border-top:1px solid var(--field);padding-top:10px"},h("span",{style:"font-weight:700;font-size:16px"},"Total (incl. GST)"),h("span",{class:"price num",style:"font-size:20px"},money2(t.total))));
+  }
+  function drawLines(){
+    linesBox.textContent="";
+    q.lines.forEach((l,i)=>{
+      linesBox.append(h("div",{class:"line"},
+        h("div",{class:"stack"},
+          h("input",{class:"input",id:"l-label-"+i,"aria-label":"Item "+(i+1),placeholder:"Item",value:l.label,oninput:e=>l.label=e.target.value}),
+          h("input",{class:"input",id:"l-detail-"+i,"aria-label":"Item "+(i+1)+" details",placeholder:"Details (optional)",value:l.detail||"",oninput:e=>l.detail=e.target.value,style:"font-size:13px"})),
+        h("input",{class:"input num",id:"l-amt-"+i,"aria-label":"Item "+(i+1)+" amount excl. GST",inputmode:"decimal",placeholder:"$ excl. GST",value:l.amount,
+          oninput:e=>{l.amount=e.target.value.replace(/[^0-9.]/g,""); drawTotals();}}),
+        h("button",{class:"x",type:"button","aria-label":"Remove item "+(i+1),html:ICON.x,disabled:q.lines.length===1,onclick:()=>{q.lines.splice(i,1);drawLines();drawTotals();}})));
+    });
+  }
+  drawLines(); drawTotals();
+  form.append(h("div",{class:"field"},h("div",{class:"legend"},"Price breakdown"),linesBox,
+    h("button",{class:"btn ghost",type:"button",style:"border-style:dashed",onclick:()=>{q.lines.push({label:"",detail:"",amount:""});drawLines();$("#l-label-"+(q.lines.length-1))?.focus();}},"+ Add line item")));
+  form.append(totals);
+  form.append(h("div",{class:"two"},
+    h("div",{class:"field"},h("label",{for:"b-start"},"Start date"),h("input",{id:"b-start",class:"input",placeholder:"e.g. Mon 7 Dec",maxlength:"30",value:q.start,oninput:e=>q.start=e.target.value})),
+    h("div",{class:"field"},h("label",{for:"b-dur"},"Duration"),h("input",{id:"b-dur",class:"input",placeholder:"e.g. 4 days",maxlength:"30",value:q.duration,oninput:e=>q.duration=e.target.value}))));
+  form.append(h("div",{class:"field"},h("label",{for:"b-note"},"Note to customer"),
+    h("textarea",{id:"b-note",class:"input",rows:"3",maxlength:"400",placeholder:"What's included, what isn't, any assumptions",oninput:e=>q.note=e.target.value},q.note)));
+  form.append(h("button",{class:"btn block",type:"submit",disabled:!S.db},existing?"Update quote":"Send quote"));
+  col.append(form);
+  async function send(e){
+    e.preventDefault();
+    const t=calc();
+    if (t.sub<=0){ toast("Add at least one amount before sending."); return; }
+    const id = existing ? existing.id : jobId+"_"+safeSeg(S.me?.id);
+    const doc={id,jobId,tradieId:S.me?.id||null,business:q.business.trim(),creds:q.creds||[],
+      lines:q.lines.filter(l=>l.label||l.amount).map(l=>({label:l.label.trim(),detail:(l.detail||"").trim(),amount:parseFloat(l.amount)||0})),
+      subtotal:Math.round(t.sub*100)/100,total:Math.round(t.total*100)/100,start:q.start.trim(),duration:q.duration.trim(),note:q.note.trim(),
+      createdAt:existing?.createdAt||Date.now(),updatedAt:Date.now()};
+    store.set("tradie",{business:doc.business,creds:doc.creds.join(", ")});
+    try{ await S.db.doc("quotes/"+id).set(doc); toast(existing?"Quote updated.":"Quote sent to the customer."); go("myquotes"); }
+    catch(err){ toast(err?.code==="quota_exceeded"?"The test database is full. Old jobs need clearing before new ones can be added.":"Couldn't send the quote. Try again."); }
+  }
+  return col;
+}
+
+// ---------- property manager ----------
+function viewPM(){
+  const w=h("div",{class:"wide"});
+  w.append(h("div",{class:"row",style:"flex-wrap:wrap;align-items:flex-end"},
+    h("div",{},h("div",{class:"label"},"Mahi for Property Managers · every job in this test"),h("h1",{style:"font-size:clamp(26px,4vw,32px)"},"Maintenance overview")),
+    h("button",{class:"btn",type:"button",onclick:()=>{S.role="customer";store.set("role","customer");startPost("Handyman");}},"+ New job")));
+  if (!S.ready && S.db){ w.append(loading()); return w; }
+  const open=S.jobs.filter(j=>j.status==="open"), awaiting=open.filter(j=>quotesFor(j.id).length), booked=S.jobs.filter(j=>j.status==="booked");
+  const spend=booked.reduce((a,j)=>a+(S.quotes.find(q=>q.id===j.acceptedQuote)?.total||0),0);
+  w.append(h("div",{class:"stats"},
+    h("div",{class:"stat"},h("div",{class:"meta",style:"font-size:13px"},"Open jobs"),h("b",{class:"num"},open.length)),
+    h("div",{class:"stat hl"},h("div",{class:"meta",style:"font-size:13px"},"Quotes waiting for a decision"),h("b",{class:"num"},awaiting.length)),
+    h("div",{class:"stat"},h("div",{class:"meta",style:"font-size:13px"},"Booked"),h("b",{class:"num"},booked.length)),
+    h("div",{class:"stat"},h("div",{class:"meta",style:"font-size:13px"},"Booked value (incl. GST)"),h("b",{class:"num"},money(spend)))));
+  const sec=h("section",{class:"card",style:"padding:20px;gap:12px"},h("h2",{style:"font-size:18px;font-family:var(--text)"},"All jobs"));
+  if (!S.jobs.length){ sec.append(h("div",{class:"empty"},"No jobs yet. Post one as a customer and it shows up here.")); w.append(sec); return w; }
+  const tbody=h("tbody");
+  for (const j of S.jobs){
+    const st=jobStatus(j), qs=quotesFor(j.id), acc=qs.find(q=>q.id===j.acceptedQuote);
+    tbody.append(h("tr",{},
+      h("td",{style:"font-weight:600"},j.suburb),
+      h("td",{},h("a",{href:"#quotes-"+j.id},j.title)),
+      h("td",{},j.trade),
+      h("td",{},acc?acc.business:qs.length?`${qs.length} ${qs.length===1?"quote":"quotes"}`:"—"),
+      h("td",{},h("span",{class:"pill "+st.cls},st.text)),
+      h("td",{class:"num",style:"text-align:right"},acc?money2(acc.total):qs.length?"from "+money2(qs[0].total):"—")));
+  }
+  sec.append(h("div",{class:"tablebox"},h("table",{},
+    h("thead",{},h("tr",{},["Suburb","Job","Trade","Tradie","Status","Incl. GST"].map((t,i)=>h("th",{style:i===5?"text-align:right":""},t)))),tbody)));
+  w.append(sec);
+  return w;
+}
+
+// ---------- boot ----------
+render();
+(async () => {
+  try{
+    let [db,user] = await Promise.all([window.claude?.use?.("db") ?? null, window.claude?.use?.("user") ?? null]);
+    S.user=user; S.me = user ? await user.me() : null;
+    if (!db){ S.db=localDB(); S.me={id:localId()}; S.user=null; $("#offline").hidden=false; }
+    else S.db=db;
+    db = S.db;
+    let gotJobs=false, gotQuotes=false;
+    // Forms keep what the viewer is typing: live data updates wait until they leave the form.
+    const isForm=()=>{ const r=(location.hash||"").slice(1); return r==="post"||r.startsWith("quote-"); };
+    const done=()=>{ if(gotJobs&&gotQuotes) S.ready=true; render(); };
+    const keepFocus = fn => { const a=document.activeElement; const id=a?.id; const pos=a?.selectionStart; fn(); if(id){ const el=document.getElementById(id); if(el){ el.focus(); try{ if(pos!=null) el.setSelectionRange(pos,pos);}catch(e){} } } };
+    db.collection("jobs").orderBy("createdAt","desc").limit(300).onSnapshot(s=>{
+      S.jobs=s.docs.map(d=>d.data()); gotJobs=true;
+      if (S.ready && isForm()) return; keepFocus(done);
+    }, ()=>{ $("#offline").hidden=false; });
+    db.collection("quotes").limit(1000).onSnapshot(s=>{
+      S.quotes=s.docs.map(d=>d.data()); gotQuotes=true;
+      if (S.ready && isForm()) return; keepFocus(done);
+    }, ()=>{ $("#offline").hidden=false; });
+  }catch(e){ $("#offline").hidden=false; S.ready=true; render(); }
+})();
+
+// ---------- demo mode: outside Claude (e.g. GitHub Pages) data is kept in this browser only ----------
+function localId(){ let id=store.get("me",null); if(!id){ id=newId("u"); store.set("me",id); } return id; }
+function localDB(){
+  const data = store.get("demo",{jobs:{},quotes:{}}), subs=[];
+  const save=()=>store.set("demo",data);
+  const snap=c=>({docs:Object.values(data[c]||{}).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).map(v=>({id:v.id,exists:true,data:()=>v}))});
+  const fire=c=>subs.filter(s=>s[0]===c).forEach(s=>setTimeout(()=>s[1](snap(c)),0));
+  const query=c=>({orderBy(){return this},limit(){return this},onSnapshot(cb){subs.push([c,cb]);setTimeout(()=>cb(snap(c)),0);return()=>{};}});
+  return { collection:c=>query(c), doc:p=>{ const [c,id]=p.split("/"); data[c]=data[c]||{}; return {
+    set:async v=>{ data[c][id]=v; save(); fire(c); },
+    update:async v=>{ Object.assign(data[c][id],v); save(); fire(c); } }; } };
+}
+})();
+</script>
+</body>
+</html>
