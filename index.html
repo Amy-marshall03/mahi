@@ -15,20 +15,20 @@
   --bg:#F5F5F5; --surface:#FFFFFF; --ink:#414042; --muted:#5E5D60; --line:#E3E3E3; --field:#CCCCCC;
   --green:#78C043; --green-ink:#3F7A1C; --green-soft:#EEF6E8; --on-green:#414042;
   --dark:#414042; --on-dark:#FFFFFF; --on-dark-muted:#D6D6D6;
-  --ok-bg:#E3F0E8; --ok-fg:#1E5A35; --warn-bg:#FDEBDD; --warn-fg:#8A2E07; --neutral-bg:#F1F2F4; --neutral-fg:#4A494C;
+  --ok-bg:#E3F0E8; --ok-fg:#1E5A35; --warn-bg:#FDEBDD; --warn-fg:#8A2E07; --neutral-bg:#F1F2F4; --neutral-fg:#4A494C; --danger:#B3261E; --danger-ink:#B3261E;
   --display:'Space Grotesk',Inter,system-ui,sans-serif; --text:Inter,system-ui,-apple-system,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#1C1D1C; --surface:#262726; --ink:#EDEDEC; --muted:#B3B2B5; --line:#3A3B3A; --field:#555655;
   --green:#78C043; --green-ink:#9AD46B; --green-soft:#2C3A24; --on-green:#1F201F;
   --dark:#323332; --on-dark:#FFFFFF; --on-dark-muted:#C9C9C9;
-  --ok-bg:#20382A; --ok-fg:#9FDDB5; --warn-bg:#47291A; --warn-fg:#F7BD98; --neutral-bg:#333433; --neutral-fg:#D2D2D4;
+  --ok-bg:#20382A; --ok-fg:#9FDDB5; --warn-bg:#47291A; --warn-fg:#F7BD98; --neutral-bg:#333433; --neutral-fg:#D2D2D4; --danger:#C9473F; --danger-ink:#F2A49E;
   color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#1C1D1C; --surface:#262726; --ink:#EDEDEC; --muted:#B3B2B5; --line:#3A3B3A; --field:#555655;
   --green:#78C043; --green-ink:#9AD46B; --green-soft:#2C3A24; --on-green:#1F201F;
   --dark:#323332; --on-dark:#FFFFFF; --on-dark-muted:#C9C9C9;
-  --ok-bg:#20382A; --ok-fg:#9FDDB5; --warn-bg:#47291A; --warn-fg:#F7BD98; --neutral-bg:#333433; --neutral-fg:#D2D2D4;
+  --ok-bg:#20382A; --ok-fg:#9FDDB5; --warn-bg:#47291A; --warn-fg:#F7BD98; --neutral-bg:#333433; --neutral-fg:#D2D2D4; --danger:#C9473F; --danger-ink:#F2A49E;
   color-scheme:dark}
 body{background:var(--bg);color:var(--ink);font-family:var(--text);font-size:15px;line-height:1.4}
 *{box-sizing:border-box}
@@ -121,6 +121,11 @@ tr:last-child td{border-bottom:0}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;font-weight:600;font-size:14px;z-index:9;max-width:calc(100% - 32px)}
 .list{display:flex;flex-direction:column;gap:12px}
 .home-top{display:flex;flex-direction:column;gap:18px}
+.manage{gap:10px}
+.manage-actions{display:flex;flex-wrap:wrap;gap:8px}
+.confirm{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.btn.danger{background:var(--danger);color:#FFFFFF}
+.btn.danger-text{color:var(--danger-ink)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* Help */
@@ -242,8 +247,10 @@ const FAQ = [
    a:"Not in this test version. Payments aren't switched on yet, so you'd arrange payment directly with the tradie."},
   {g:"Customers", q:"Can I message a tradie or add photos?", k:"message chat contact phone call photo photos picture upload",
    a:"Not yet. Messaging and photo uploads are planned but aren't in this test version. Put useful details in the “Anything else tradies should know?” box."},
-  {g:"Customers", q:"Can I change or cancel a job?", k:"change edit cancel delete remove job",
-   a:"Not yet. If something's wrong, post a new job with the right details and ignore the old one."},
+  {g:"Customers", q:"How do I edit a job?", k:"edit change update fix wrong details mistake job",
+   a:"Open the job from My jobs and tap Edit job. You can change it until you've accepted a quote. Tradies who already quoted see that the details changed, so they can update their quote."},
+  {g:"Customers", q:"How do I cancel or delete a job?", k:"cancel delete remove stop withdraw job",
+   a:"Open the job from My jobs and tap Cancel job. It leaves the tradie feed, and anyone who quoted sees it was cancelled. You can reopen a cancelled job, or tap Delete job to remove it and its quotes for good. A job with no quotes yet can be deleted straight away."},
   {g:"Tradies", q:"How do I find jobs?", k:"find jobs feed near filter trade search work leads",
    a:"Switch to Tradie and open Find jobs. Open jobs show newest first, and you can filter by trade. Each card shows the suburb, what's included, timing and how many quotes are already in."},
   {g:"Tradies", q:"Is it free for tradies to quote?", k:"cost fee charge lead pay per lead free subscription",
@@ -253,9 +260,9 @@ const FAQ = [
   {g:"Tradies", q:"Can I change a quote after sending it?", k:"change edit update quote after sent",
    a:"Yes, while the job is still open. Tap Edit quote on the job or under My quotes."},
   {g:"Tradies", q:"Why can't I quote on a job?", k:"cant can't quote full blocked missing button",
-   a:"Either it already has 5 quotes (it shows “Full”) or the customer has booked someone, so it's left the feed."},
+   a:"Either it already has 5 quotes (it shows “Full”), or the customer has booked someone or cancelled the job, so it's left the feed."},
   {g:"Tradies", q:"How do I know if I won the job?", k:"won win got successful result accepted status outcome hear back",
-   a:"Check My quotes. Each quote shows “Waiting on customer”, “You won it” or “Went to someone else”."},
+   a:"Check My quotes. Each quote shows “Waiting on customer”, “You won it”, “Went to someone else” or “Job cancelled”. If the customer edits the job after you quote, it shows “Job details changed” so you can update your quote."},
   {g:"Tradies", q:"Are licences checked?", k:"licence license lbp verified check checked insurance membership",
    a:"Not yet. In this test version tradies type in their own licences and memberships, and Mahi doesn't check them."},
   {g:"Property managers", q:"What does the dashboard show?", k:"dashboard overview property manager portal stats",
@@ -318,10 +325,12 @@ const initials = s => (s||"?").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[
 const safeSeg = s => String(s||"anon").replace(/[^A-Za-z0-9_-]/g,"");
 function jobStatus(j){
   const n = quotesFor(j.id).length;
+  if (j.status==="cancelled") return {text:"Cancelled", cls:"neutral"};
   if (j.status==="booked") return {text:"Booked", cls:"ok"};
   if (n===0) return {text:"Waiting for quotes", cls:"neutral"};
   return {text:n+(n===1?" quote in":" quotes in"), cls:"warn"};
 }
+const changedSince = (j,q) => !!(j && q && j.editedAt && j.editedAt > (q.updatedAt||q.createdAt||0));
 async function names(ids){ if(!S.user) return {}; try{ return await S.user.profiles([...new Set(ids.filter(Boolean))]); }catch(e){ return {}; } }
 
 // ---------- routing ----------
@@ -391,7 +400,7 @@ function viewHome(){
     if (!list.length) grid.append(h("button",{class:"svc",type:"button",style:"grid-column:1/-1",onclick:()=>startPost("Handyman",S.search)},"Not listed? Post it as a handyman job"));
   }
   drawGrid(); col.append(grid);
-  const mine=S.jobs.filter(j=>j.postedBy===S.me?.id);
+  const mine=S.jobs.filter(j=>j.postedBy===S.me?.id && j.status!=="cancelled");
   if (!S.ready && S.db) col.append(loading());
   else if (mine.length){
     const j=mine[0], st=jobStatus(j);
@@ -408,11 +417,15 @@ function startPost(trade, title){ S.draft={trade, title:title||"", suburb:"", sc
 // ---------- customer: post a job ----------
 function viewPost(){
   if (!S.draft) S.draft={trade:"Painting",title:"",suburb:"",scope:[],condition:"Some wear and tear",when:"Within 2 weeks",budget:"Not sure",notes:""};
-  const d=S.draft, t=tradeOf(d.trade);
+  const d=S.draft, t=tradeOf(d.trade), editing=!!d.editId;
   const col=h("div",{class:"col narrow"});
   col.append(h("div",{class:"head"},
-    h("button",{class:"back",type:"button","aria-label":"Back",html:ICON.back,onclick:()=>go("home")}),
-    h("div",{},h("div",{class:"label"},"New job"),h("h1",{style:"font-size:22px"},"Post a job"))));
+    h("button",{class:"back",type:"button","aria-label":"Back",html:ICON.back,onclick:()=>{ if(editing){ const id=d.editId; S.draft=null; go("quotes-"+id);} else go("home"); }}),
+    h("div",{},h("div",{class:"label"},editing?"Change the details":"New job"),h("h1",{style:"font-size:22px"},editing?"Edit your job":"Post a job"))));
+  if (editing){
+    const n=quotesFor(d.editId).length;
+    if (n) col.append(h("div",{class:"info",html:ICON.shield},h("div",{},`${n} ${n===1?"tradie has":"tradies have"} already quoted. When you save, they'll see that the details changed and can update their quote.`)));
+  }
   const form=h("form",{style:"display:flex;flex-direction:column;gap:18px",onsubmit:submit});
   const trade=h("select",{id:"p-trade",class:"input",onchange:e=>{d.trade=e.target.value; d.scope=[]; render();}},
     TRADES.map(x=>h("option",{value:x.name,selected:x.name===d.trade},x.name)));
@@ -437,11 +450,18 @@ function viewPost(){
     sel("p-budget","Budget","budget",["Not sure","Under $1k","$1k–$5k","$5k–$20k","$20k+"])));
   form.append(h("div",{class:"field"},h("label",{for:"p-notes"},"Anything else tradies should know?"),
     h("textarea",{id:"p-notes",class:"input",rows:"3",maxlength:"600",placeholder:"Access, parking, pets, tenants…",oninput:e=>d.notes=e.target.value},d.notes)));
-  form.append(h("button",{class:"btn block",type:"submit",disabled:!S.db},"Post job"));
+  form.append(h("button",{class:"btn block",type:"submit",disabled:!S.db},editing?"Save changes":"Post job"));
   col.append(form);
   async function submit(e){
     e.preventDefault();
     if (!S.db) return;
+    if (editing){
+      const id=d.editId;
+      const changes={trade:d.trade,title:d.title.trim(),suburb:d.suburb.trim(),scope:d.scope,condition:d.condition,when:d.when,budget:d.budget,notes:d.notes.trim(),editedAt:Date.now()};
+      try{ await S.db.doc("jobs/"+id).update(changes); S.draft=null; toast("Job updated."); go("quotes-"+id); }
+      catch(err){ toast("Couldn't save your changes. Try again."); }
+      return;
+    }
     const id=newId("j");
     const job={id,trade:d.trade,title:d.title.trim(),suburb:d.suburb.trim(),scope:d.scope,condition:d.condition,when:d.when,budget:d.budget,notes:d.notes.trim(),
       status:"open",postedBy:S.me?.id||null,createdAt:Date.now()};
@@ -474,11 +494,12 @@ function viewQuotes(id){
   const j=S.jobs.find(x=>x.id===id);
   const back=h("button",{class:"back",type:"button","aria-label":"Back",html:ICON.back,onclick:()=>go(S.role==="pm"?"pm":"myjobs")});
   if (!j){ col.append(h("div",{class:"head"},back,h("h1",{style:"font-size:22px"},"Job")), S.ready?h("div",{class:"empty"},"This job has been removed."):loading()); return col; }
-  const qs=quotesFor(id), mine=j.postedBy===S.me?.id;
+  const qs=quotesFor(id), mine=j.postedBy===S.me?.id, cancelled=j.status==="cancelled";
   col.append(h("div",{class:"head"},back,h("div",{},
-    h("h1",{style:"font-size:21px"}, j.status==="booked"?"Booked":qs.length? `${qs.length} ${qs.length===1?"quote":"quotes"} received`:"Waiting for quotes"),
+    h("h1",{style:"font-size:21px"}, cancelled?"Cancelled":j.status==="booked"?"Booked":qs.length? `${qs.length} ${qs.length===1?"quote":"quotes"} received`:"Waiting for quotes"),
     h("div",{class:"sub"},`${j.title} · ${j.suburb}`))));
-  if (!qs.length) col.append(h("div",{class:"empty"},"Tradies see your job in their feed now. Quotes show up here as they come in, up to 5.",
+  if (mine) col.append(jobManage(j, qs.length));
+  if (!qs.length && !cancelled) col.append(h("div",{class:"empty"},"Tradies see your job in their feed now. Quotes show up here as they come in, up to 5.",
     h("span",{class:"meta"},"Testing on your own? Switch to Tradie at the top and quote on it.")));
   const lowest = qs.length>1 ? qs[0].id : null;
   const list=h("div",{class:"list"}); col.append(list);
@@ -500,13 +521,58 @@ function viewQuotes(id){
       card.append(h("div",{class:"row foot",style:"align-items:flex-end"},
         h("div",{},h("div",{class:"meta"},"Start"),h("div",{style:"font-weight:600;font-size:14px"},[q.start,q.duration].filter(Boolean).join(" · ")||"To confirm")),
         h("div",{style:"text-align:right"},h("div",{class:"price num"},money(q.total)),h("div",{class:"meta num"},money(q.subtotal)+" + GST"))));
-      if (mine && j.status!=="booked") card.append(h("button",{class:"btn",type:"button",onclick:()=>accept(j,q)},"Accept quote"));
+      if (mine && j.status==="open") card.append(h("button",{class:"btn",type:"button",onclick:()=>accept(j,q)},"Accept quote"));
       list.append(card);
     }
     if (qs.length) col.append(h("div",{class:"info",html:ICON.shield},h("div",{},"Payments aren't switched on in this test version. Accepting a quote books the job and lets the tradie know.")));
   };
   draw();
   return col;
+}
+// Job summary for the person who posted it, with Edit / Cancel / Delete. Confirmations happen in the page.
+function jobManage(j, nQuotes){
+  const box=h("div",{class:"card manage"});
+  const details=[j.trade, j.condition, j.when, j.budget!=="Not sure"?"Budget "+j.budget:null].filter(Boolean).join(" · ");
+  box.append(h("div",{class:"row meta"},h("span",{},"Your job · posted "+ago(j.createdAt)+(j.editedAt?" · edited "+ago(j.editedAt):"")),
+    h("span",{class:"pill "+jobStatus(j).cls},jobStatus(j).text)));
+  box.append(h("div",{class:"sub"},details));
+  if (j.scope?.length) box.append(h("div",{class:"chips",style:"gap:6px"},j.scope.map(s=>h("span",{class:"pill neutral"},s))));
+  if (j.notes) box.append(h("div",{style:"font-size:14px"},j.notes));
+  const actions=h("div",{class:"manage-actions"});
+  const confirmBox=h("div",{class:"confirm",hidden:true,role:"alertdialog","aria-live":"assertive"});
+  function ask(msg, yesLabel, danger, fn){
+    confirmBox.textContent=""; confirmBox.hidden=false; actions.hidden=true;
+    const yes=h("button",{class:"btn"+(danger?" danger":""),type:"button",onclick:async()=>{ yes.disabled=true; await fn(); }},yesLabel);
+    confirmBox.append(h("div",{style:"font-weight:600"},msg[0]), h("div",{class:"sub"},msg[1]),
+      h("div",{class:"manage-actions"}, yes, h("button",{class:"btn ghost",type:"button",onclick:()=>{confirmBox.hidden=true; actions.hidden=false;}},msg[2]||"Keep it")));
+    yes.focus();
+  }
+  if (j.status==="open") actions.append(h("button",{class:"btn ghost",type:"button",onclick:()=>{
+    S.draft={editId:j.id,trade:j.trade,title:j.title,suburb:j.suburb,scope:[...(j.scope||[])],condition:j.condition,when:j.when,budget:j.budget,notes:j.notes||""}; go("post"); }},"Edit job"));
+  if (j.status!=="cancelled") actions.append(h("button",{class:"btn ghost",type:"button",onclick:()=>ask(
+    ["Cancel this job?", j.status==="booked" ? "The booked tradie and anyone who quoted will see it was cancelled." : `It leaves the tradie feed${nQuotes?", and the "+nQuotes+" "+(nQuotes===1?"tradie":"tradies")+" who quoted will see it was cancelled":""}.`, "Keep job"],
+    "Yes, cancel job", true, ()=>cancelJob(j))},"Cancel job"));
+  if (j.status==="cancelled" || (j.status==="open" && !nQuotes)) actions.append(h("button",{class:"btn ghost danger-text",type:"button",onclick:()=>ask(
+    ["Delete this job for good?", nQuotes?`Its ${nQuotes} ${nQuotes===1?"quote is":"quotes are"} deleted too. This can't be undone.`:"This can't be undone.", "Keep it"],
+    "Yes, delete for good", true, ()=>deleteJob(j))},"Delete job"));
+  if (j.status==="cancelled") actions.append(h("button",{class:"btn ghost",type:"button",onclick:()=>reopenJob(j)},"Reopen job"));
+  box.append(actions, confirmBox);
+  return box;
+}
+async function cancelJob(j){
+  try{ await S.db.doc("jobs/"+j.id).update({status:"cancelled",cancelledAt:Date.now()}); toast("Job cancelled."); }
+  catch(e){ toast("Couldn't cancel the job. Try again."); render(); }
+}
+async function reopenJob(j){
+  try{ await S.db.doc("jobs/"+j.id).update({status:j.acceptedQuote?"booked":"open",cancelledAt:null}); toast("Job reopened."); }
+  catch(e){ toast("Couldn't reopen the job. Try again."); }
+}
+async function deleteJob(j){
+  try{
+    for (const q of S.quotes.filter(q=>q.jobId===j.id)) await S.db.doc("quotes/"+q.id).delete();
+    await S.db.doc("jobs/"+j.id).delete();
+    toast("Job deleted."); go("myjobs");
+  }catch(e){ toast("Couldn't delete the job. Try again."); render(); }
 }
 async function accept(j,q){
   try{ await S.db.doc("jobs/"+j.id).update({status:"booked",acceptedQuote:q.id,bookedAt:Date.now()}); toast("Quote accepted. The job is booked."); }
@@ -530,7 +596,8 @@ function viewFeed(){
   for (const j of open){
     const qs=quotesFor(j.id), myQ=qs.find(q=>q.tradieId===S.me?.id), full=qs.length>=MAX_QUOTES && !myQ;
     list.append(h("div",{class:"card"},
-      h("div",{class:"row meta"},h("span",{},`${j.trade} · ${ago(j.createdAt)}`), j.postedBy===S.me?.id?h("span",{class:"pill neutral"},"Your job"):null),
+      h("div",{class:"row meta"},h("span",{},`${j.trade} · ${ago(j.createdAt)}`),
+        changedSince(j,myQ)?h("span",{class:"pill warn"},"Details changed since you quoted"):j.postedBy===S.me?.id?h("span",{class:"pill neutral"},"Your job"):null),
       h("div",{class:"title"},j.title),
       j.scope?.length?h("div",{class:"chips",style:"gap:6px"},j.scope.map(s=>h("span",{class:"pill neutral"},s))):null,
       h("div",{class:"sub"},[j.suburb,j.condition,j.when,j.budget!=="Not sure"?"Budget "+j.budget:null].filter(Boolean).join(" · ")),
@@ -551,7 +618,7 @@ function viewMyQuotes(){
   const list=h("div",{class:"list"}); col.append(list);
   for (const q of mine){
     const j=S.jobs.find(x=>x.id===q.jobId);
-    const st = !j?{text:"Job removed",cls:"neutral"} : j.acceptedQuote===q.id?{text:"You won it",cls:"ok"} : j.status==="booked"?{text:"Went to someone else",cls:"neutral"}:{text:"Waiting on customer",cls:"warn"};
+    const st = !j?{text:"Job deleted",cls:"neutral"} : j.status==="cancelled"?{text:"Job cancelled",cls:"neutral"} : j.acceptedQuote===q.id?{text:"You won it",cls:"ok"} : j.status==="booked"?{text:"Went to someone else",cls:"neutral"} : changedSince(j,q)?{text:"Job details changed",cls:"warn"}:{text:"Waiting on customer",cls:"warn"};
     list.append(h("div",{class:"card"},
       h("div",{class:"row meta"},h("span",{},j?`${j.trade} · ${j.suburb}`:""),h("span",{class:"pill "+st.cls},st.text)),
       h("div",{class:"row"},h("div",{class:"title"},j?j.title:"Removed job"),h("div",{class:"price num",style:"font-size:18px"},money(q.total))),
@@ -565,7 +632,10 @@ function viewBuilder(jobId){
   const col=h("div",{class:"col narrow"});
   const j=S.jobs.find(x=>x.id===jobId);
   const back=h("button",{class:"back",type:"button","aria-label":"Back",html:ICON.back,onclick:()=>go("feed")});
-  if (!j){ col.append(h("div",{class:"head"},back,h("h1",{style:"font-size:22px"},"Your quote")), S.ready?h("div",{class:"empty"},"This job has been removed."):loading()); return col; }
+  if (!j){ col.append(h("div",{class:"head"},back,h("h1",{style:"font-size:22px"},"Your quote")), S.ready?h("div",{class:"empty"},"This job has been deleted by the customer."):loading()); return col; }
+  if (j.status!=="open"){ col.append(h("div",{class:"head"},back,h("h1",{style:"font-size:22px"},"Your quote")),
+    h("div",{class:"empty"}, j.status==="cancelled"?"The customer cancelled this job, so it can't be quoted on.":"This job has been booked, so quotes are closed.",
+      h("a",{class:"btn",href:"#feed"},"Find other jobs"))); return col; }
   const existing=S.quotes.find(q=>q.jobId===jobId && q.tradieId===S.me?.id);
   const prof=store.get("tradie",{business:"",creds:""});
   const q = existing ? JSON.parse(JSON.stringify(existing)) : {
@@ -820,7 +890,8 @@ function localDB(){
   const query=c=>({orderBy(){return this},limit(){return this},onSnapshot(cb){subs.push([c,cb]);setTimeout(()=>cb(snap(c)),0);return()=>{};}});
   return { collection:c=>query(c), doc:p=>{ const [c,id]=p.split("/"); data[c]=data[c]||{}; return {
     set:async v=>{ data[c][id]=v; save(); fire(c); },
-    update:async v=>{ Object.assign(data[c][id],v); save(); fire(c); } }; } };
+    update:async v=>{ Object.assign(data[c][id],v); save(); fire(c); },
+    delete:async ()=>{ delete data[c][id]; save(); fire(c); } }; } };
 }
 })();
 </script>
