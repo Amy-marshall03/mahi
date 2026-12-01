@@ -158,6 +158,21 @@ fieldset.bare{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap
 .confirm{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px}
 .btn.danger{background:var(--danger);color:#FFFFFF}
 .btn.danger-text{color:var(--danger-ink)}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--green);color:#1B1B1B;font-size:11px;font-weight:800;line-height:1}
+.tabbar a{position:relative}
+.tabbar a .badge{position:absolute;top:6px;left:calc(50% + 6px)}
+.thread{display:flex;flex-direction:column;gap:8px}
+.bubble{max-width:82%;padding:10px 12px;border-radius:16px;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
+.bubble.them{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px}
+.bubble.me{align-self:flex-end;background:var(--dark);color:var(--on-dark);border-bottom-right-radius:4px}
+.bubble-meta{font-size:12px;color:var(--muted)}
+.bubble-meta.me{align-self:flex-end}
+.composer{display:flex;gap:8px;align-items:flex-end;position:sticky;bottom:calc(72px + env(safe-area-inset-bottom,0px));background:var(--bg);padding:8px 0}
+.composer textarea{flex:1;min-height:48px;max-height:140px;resize:vertical}
+body.no-tabs .composer{bottom:0}
+body.in-thread .chatbtn{display:none}
+.card.thread-row{display:flex;flex-direction:row;gap:12px;align-items:center;justify-content:flex-start;text-align:left;text-decoration:none;color:inherit}
+.thread-row .last{font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* Help */
@@ -212,6 +227,8 @@ body.no-tabs .chat{bottom:calc(16px + env(safe-area-inset-bottom,0px));height:mi
   .tabbar-in{max-width:1040px;height:52px;display:flex!important;gap:8px}
   .tabbar a{flex-direction:row;gap:8px;font-size:14px;padding:0 14px;border-bottom:3px solid transparent}
   .tabbar a[aria-current="page"]{border-bottom-color:var(--green)}
+  .tabbar a .badge{position:static}
+  .composer{bottom:0}
   .home-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end}
   .toast{bottom:32px}
   .chatbtn,.chat,body.no-tabs .chatbtn,body.no-tabs .chat{bottom:24px}
@@ -286,8 +303,8 @@ const FAQ = [
    a:"Not in this test version. Signing off is the point where payment would be released to the tradie, but payments aren't switched on yet, so pay the tradie directly for now."},
   {g:"Customers", q:"How do I review a tradie?", k:"review rate rating stars feedback leave",
    a:"After you sign off a job, a review box appears on it. Pick 1 to 5 stars and say how it went. Your review shows on the tradie's profile and next to their future quotes."},
-  {g:"Customers", q:"Can I message a tradie?", k:"message chat contact phone call text",
-   a:"Not yet. Messaging is planned but isn't in this test version. Put useful details in the “Anything else tradies should know?” box."},
+  {g:"Customers", q:"Can I message a tradie?", k:"message messages chat contact talk speak ask question reply text",
+   a:"Yes. Open your job and tap Message on any quote. Tradies can also message you with questions before they quote. Each chat is just you and that tradie, and all your chats are under Messages."},
   {g:"Customers", q:"How do I edit a job?", k:"edit change update fix wrong details mistake job",
    a:"Open the job from My jobs and tap Edit job. You can change it until you've accepted a quote. Tradies who already quoted see that the details changed, so they can update their quote."},
   {g:"Customers", q:"How do I cancel or delete a job?", k:"cancel delete remove stop withdraw job",
@@ -300,6 +317,8 @@ const FAQ = [
    a:"Open the job from My quotes (it says “You won it”). Add after photos of the finished work, then tap Mark job done. The customer or property manager compares them with the before photos and signs off. Signing off is when payment would be released, but payments aren't switched on in this test."},
   {g:"Tradies", q:"Where are my reviews?", k:"reviews rating stars profile my reviews feedback",
    a:"Open Reviews in the tradie menu. It shows your average rating, how many jobs have been signed off and every review. Customers see your rating next to your quotes."},
+  {g:"Tradies", q:"Can I message the customer or property manager?", k:"message messages chat contact talk speak ask question customer property manager reply",
+   a:"Yes. Tap Ask a question on any job in Find jobs, or Message on a job you've quoted or won. Only you and whoever posted the job see the chat. Other tradies can't. All your chats are under Messages."},
   {g:"Tradies", q:"Is it free for tradies to quote?", k:"cost fee charge lead pay per lead free subscription",
    a:"No pay-per-lead. You can quote on as many jobs as you like in this test version."},
   {g:"Tradies", q:"How do I write a quote?", k:"write build send quote line items labour materials",
@@ -313,7 +332,9 @@ const FAQ = [
   {g:"Tradies", q:"Are licences checked?", k:"licence license lbp verified check checked insurance membership",
    a:"Not yet. In this test version tradies type in their own licences and memberships, and Mahi doesn't check them."},
   {g:"Property managers", q:"What does the dashboard show?", k:"dashboard overview property manager portal stats",
-   a:"Switch to Property manager. At the top, Needs you lists your jobs with quotes to decide on or work to sign off. Below that are the totals and a table of every job with its status and price."},
+   a:"Switch to Property manager to open your own portal. Needs you lists your jobs with quotes to decide on, work to sign off and new messages from tradies. Below that are your totals and a table of your jobs with their status and price. Customers' jobs don't show in your portal."},
+  {g:"Property managers", q:"Can I message tradies?", k:"message messages chat contact talk speak tradie question customer",
+   a:"Yes. Open a job and tap Message on a tradie's quote, or reply when a tradie asks a question. Your chats are under Messages in your portal. Property managers and customers don't message each other: each chat is between whoever posted the job and one tradie."},
   {g:"Property managers", q:"How do I post a job from a work sheet?", k:"work sheet worksheet job sheet work order upload pdf photo analyse read",
    a:"Tap Upload a work sheet on the dashboard. Add a photo or PDF of the work sheet, or paste its text, then tap Read work sheet. Mahi fills in the job for you. Check it, add before photos, and post it. Tenant names, phone numbers and street addresses are left out so only the suburb is shown."},
   {g:"Property managers", q:"Can I wait for more quotes before choosing?", k:"wait compare quotes close closing date deadline choose winner pick",
@@ -346,7 +367,7 @@ function faqMatch(text){
 }
 
 // ---------- state ----------
-const S = { db:null, user:null, me:null, jobs:[], quotes:[], reviews:[], ready:false, role:"customer", draft:null, feedTrade:"All", search:"", demo:false };
+const S = { db:null, user:null, me:null, jobs:[], quotes:[], reviews:[], messages:[], msgDraft:{}, ready:false, role:"customer", draft:null, feedTrade:"All", search:"", demo:false };
 const store = { get(k,d){ try{ const v=localStorage.getItem("mahi:"+k); return v==null?d:JSON.parse(v);}catch(e){return d;} },
                 set(k,v){ try{ localStorage.setItem("mahi:"+k, JSON.stringify(v)); }catch(e){} } };
 S.role = store.get("role","customer");
@@ -395,12 +416,44 @@ function ratingFor(tid){
 const starsText = n => "★".repeat(Math.round(n)) + "☆".repeat(5-Math.round(n));
 const tidHash = id => String(id||"").replace(/[^A-Za-z0-9]/g,"-");
 function tradieFromHash(key){
-  const ids=new Set([...S.quotes.map(q=>q.tradieId),...S.reviews.map(r=>r.tradieId)].filter(Boolean));
+  const ids=new Set([...S.quotes.map(q=>q.tradieId),...S.reviews.map(r=>r.tradieId),...S.messages.map(m=>m.tradieId)].filter(Boolean));
   return [...ids].find(id=>tidHash(id)===key) || null;
 }
 function businessOf(tid){
   const q=S.quotes.filter(q=>q.tradieId===tid).sort((a,b)=>(b.updatedAt||b.createdAt)-(a.updatedAt||a.createdAt))[0];
-  return q?.business || S.reviews.find(r=>r.tradieId===tid)?.business || "Tradie";
+  return q?.business || S.reviews.find(r=>r.tradieId===tid)?.business || S.messages.find(m=>m.tradieId===tid&&m.business)?.business || "Tradie";
+}
+// ---------- messages: one private chat per job and tradie, between the tradie and whoever posted the job ----------
+// Customers and property managers never message each other: every chat has a tradie on one side.
+const posterWord = j => j?.posterRole==="pm" ? "property manager" : "customer";
+const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+const threadKey = (jobId,tid) => jobId+"-"+tidHash(tid);
+const mySide = () => S.role==="tradie" ? "tradie" : "poster";
+// Jobs belong to the side they were posted from, so a customer's jobs never show in the property manager portal.
+const isMyJob = j => !!j && j.postedBy===S.me?.id && ((j.posterRole==="pm")===(S.role==="pm"));
+const msgsFor = (jobId,tid) => S.messages.filter(m=>m.jobId===jobId&&m.tradieId===tid).sort((a,b)=>a.createdAt-b.createdAt);
+function myThreads(jobId){
+  const me=S.me?.id; if (!me || !S.messages.length) return [];
+  const seen=store.get("seen",{}), side=mySide(), map=new Map();
+  for (const m of S.messages){
+    if (jobId && m.jobId!==jobId) continue;
+    const j=S.jobs.find(x=>x.id===m.jobId); if (!j) continue;
+    if (side==="tradie" ? m.tradieId!==me : !isMyJob(j)) continue;
+    const k=threadKey(m.jobId,m.tradieId);
+    const t=map.get(k) || {key:k, job:j, tradieId:m.tradieId, last:m, unread:0};
+    if (m.createdAt>t.last.createdAt) t.last=m;
+    if (m.from!==side && m.createdAt>(seen[k+":"+side]||0)) t.unread++;
+    map.set(k,t);
+  }
+  return [...map.values()].sort((a,b)=>b.last.createdAt-a.last.createdAt);
+}
+const unreadCount = jobId => myThreads(jobId).reduce((a,t)=>a+t.unread,0);
+const unreadWith = (jobId,tid) => myThreads(jobId).find(t=>t.tradieId===tid)?.unread||0;
+function msgBtn(jobId, tid, label, ghost=true){
+  const n=unreadWith(jobId,tid);
+  const a=h("a",{class:"btn"+(ghost?" ghost":""),href:"#msg-"+threadKey(jobId,tid),html:ICON.chat}); a.append(label);
+  if (n) a.append(h("span",{class:"badge","aria-label":n+" unread"},n));
+  return a;
 }
 const isForm = () => { const r=(location.hash||"").slice(1); return r==="post"||r==="worksheet"||r.startsWith("quote-"); };
 const changedSince = (j,q) => !!(j && q && j.editedAt && j.editedAt > (q.updatedAt||q.createdAt||0));
@@ -416,15 +469,17 @@ function tabs(){
   const box=$("#tabs"); box.textContent="";
   const r=(location.hash||"").slice(1);
   const items = S.role==="customer"
-    ? [["home","Home",ICON.home],["post","Post a job",ICON.plus],["myjobs","My jobs",ICON.jobs],["help","Help",ICON.help]]
-    : S.role==="tradie" ? [["feed","Find jobs",ICON.search],["myquotes","My quotes",ICON.jobs],["reviews","Reviews",ICON.star],["help","Help",ICON.help]] : [];
-  $("#tabbar").hidden = S.role==="pm";
-  document.body.classList.toggle("no-tabs", S.role==="pm");
-  const list = items;
+    ? [["home","Home",ICON.home],["post","Post a job",ICON.plus],["myjobs","My jobs",ICON.jobs],["messages","Messages",ICON.chat],["help","Help",ICON.help]]
+    : S.role==="tradie" ? [["feed","Find jobs",ICON.search],["myquotes","My quotes",ICON.jobs],["messages","Messages",ICON.chat],["reviews","Reviews",ICON.star],["help","Help",ICON.help]]
+    : [["pm","Overview",ICON.home],["worksheet","Work sheet",ICON.file],["messages","Messages",ICON.chat],["help","Help",ICON.help]];
+  $("#tabbar").hidden = false;
+  document.body.classList.remove("no-tabs");
+  const list = items, unread = unreadCount();
   box.style.gridTemplateColumns = `repeat(${list.length},minmax(0,1fr))`;
   for (const [k,label,icon] of list){
     const a=h("a",{href:"#"+k, html:icon}); a.append(label);
-    if (r===k || (k==="home"&&!r)) a.setAttribute("aria-current","page");
+    if (k==="messages" && unread) a.append(h("span",{class:"badge","aria-label":unread+" unread"},unread));
+    if (r===k || (k==="home"&&!r) || (k==="messages"&&r.startsWith("msg-"))) a.setAttribute("aria-current","page");
     box.append(a);
   }
 }
@@ -446,8 +501,11 @@ function render(){
   else if (r==="reviews") view = S.me?.id ? viewTradie(S.me.id, true) : viewTradie(null, true);
   else if (r.startsWith("tradie-")) view = viewTradie(tradieFromHash(r.slice(7)), false);
   else if (r.startsWith("work-")) view = viewWork(r.slice(5));
+  else if (r==="messages") view = viewMessages();
+  else if (r.startsWith("msg-")) view = viewThread(r.slice(4));
   else view = S.role==="tradie" ? viewFeed() : S.role==="pm" ? viewPM() : viewHome();
   app.append(view);
+  document.body.classList.toggle("in-thread", r.startsWith("msg-"));
   tabs();
 }
 
@@ -477,7 +535,7 @@ function viewHome(){
     if (!list.length) grid.append(h("button",{class:"svc",type:"button",style:"grid-column:1/-1",onclick:()=>startPost("Handyman",S.search)},"Not listed? Post it as a handyman job"));
   }
   drawGrid(); col.append(grid);
-  const mine=S.jobs.filter(j=>j.postedBy===S.me?.id && j.status!=="cancelled");
+  const mine=S.jobs.filter(j=>isMyJob(j) && j.status!=="cancelled");
   if (!S.ready && S.db) col.append(loading());
   else if (mine.length){
     const j=mine[0], st=jobStatus(j);
@@ -575,14 +633,15 @@ function viewMyJobs(){
   const col=h("div",{class:"col"});
   col.append(h("h1",{style:"font-size:26px"},"My jobs"));
   if (!S.ready && S.db){ col.append(loading()); return col; }
-  const mine=S.jobs.filter(j=>j.postedBy===S.me?.id);
+  const mine=S.jobs.filter(isMyJob);
   if (!mine.length){ col.append(h("div",{class:"empty"},"You haven't posted a job yet.",h("a",{class:"btn",href:"#post"},"Post a job"))); return col; }
   const list=h("div",{class:"list"}); col.append(list);
   for (const j of mine){
     const st=jobStatus(j);
     list.append(h("a",{class:"card",href:"#quotes-"+j.id,style:"text-decoration:none"},
       h("div",{class:"row meta"},h("span",{},`${j.trade} · ${ago(j.createdAt)}`),h("span",{class:"pill "+st.cls},st.text)),
-      h("div",{class:"title"},j.title),h("div",{class:"sub"},j.suburb)));
+      h("div",{class:"title"},j.title),h("div",{class:"sub"},j.suburb),
+      unreadCount(j.id)?h("span",{class:"meta inline-ic",html:ICON.chat},`${unreadCount(j.id)} new ${unreadCount(j.id)===1?"message":"messages"}`):null));
   }
   return col;
 }
@@ -593,7 +652,9 @@ function viewQuotes(id){
   const j=S.jobs.find(x=>x.id===id);
   const back=h("button",{class:"back",type:"button","aria-label":"Back",html:ICON.back,onclick:()=>go(S.role==="pm"?"pm":"myjobs")});
   if (!j){ col.append(h("div",{class:"head"},back,h("h1",{style:"font-size:22px"},"Job")), S.ready?h("div",{class:"empty"},"This job has been removed."):loading()); return col; }
-  const qs=quotesFor(id), mine=j.postedBy===S.me?.id, cancelled=j.status==="cancelled";
+  const qs=quotesFor(id), mine=isMyJob(j), cancelled=j.status==="cancelled";
+  if (!mine){ col.append(h("div",{class:"head"},back,h("h1",{style:"font-size:22px"},"Job")),
+    h("div",{class:"empty"},`Only the ${posterWord(j)} who posted this job can see its quotes and messages.`)); return col; }
   col.append(h("div",{class:"head"},back,h("div",{},
     h("h1",{style:"font-size:21px"}, cancelled?"Cancelled":j.status==="complete"?"Signed off":j.status==="done"?"Ready to sign off":j.status==="booked"?"Booked":qs.length? `${qs.length} ${qs.length===1?"quote":"quotes"} received`:"Waiting for quotes"),
     h("div",{class:"sub"},`${j.title} · ${j.suburb}`))));
@@ -627,9 +688,16 @@ function viewQuotes(id){
       card.append(h("div",{class:"row foot",style:"align-items:flex-end"},
         h("div",{},h("div",{class:"meta"},"Start"),h("div",{style:"font-weight:600;font-size:14px"},[q.start,q.duration].filter(Boolean).join(" · ")||"To confirm")),
         h("div",{style:"text-align:right"},h("div",{class:"price num"},money(q.total)),h("div",{class:"meta num"},money(q.subtotal)+" + GST"))));
-      if (mine && j.status==="open") card.append(h("button",{class:"btn",type:"button",onclick:()=>accept(j,q)},"Accept quote"));
+      const acts=h("div",{class:"manage-actions"});
+      if (mine && j.status==="open") acts.append(h("button",{class:"btn",type:"button",onclick:()=>accept(j,q)},"Accept quote"));
+      if (mine) acts.append(msgBtn(j.id,q.tradieId,"Message"));
+      card.append(acts);
       list.append(card);
     }
+    // Tradies who asked a question but haven't quoted (yet).
+    const askers=myThreads(j.id).filter(t=>!qs.some(q=>q.tradieId===t.tradieId));
+    if (mine && askers.length) col.append(h("h2",{class:"sec-h"},"Questions from tradies"),
+      h("div",{class:"list"},askers.map(t=>threadCard(t))));
     if (qs.length) col.append(h("div",{class:"info",html:ICON.shield},h("div",{},"Payments aren't switched on in this test version. Accepting a quote books the job and lets the tradie know.")));
   };
   draw();
@@ -659,7 +727,7 @@ function jobManage(j, nQuotes){
     ["Cancel this job?", j.status==="booked" ? "The booked tradie and anyone who quoted will see it was cancelled." : `It leaves the tradie feed${nQuotes?", and the "+nQuotes+" "+(nQuotes===1?"tradie":"tradies")+" who quoted will see it was cancelled":""}.`, "Keep job"],
     "Yes, cancel job", true, ()=>cancelJob(j))},"Cancel job"));
   if (j.status==="cancelled" || (j.status==="open" && !nQuotes)) actions.append(h("button",{class:"btn ghost danger-text",type:"button",onclick:()=>ask(
-    ["Delete this job for good?", nQuotes?`Its ${nQuotes} ${nQuotes===1?"quote is":"quotes are"} and photos are deleted too. This can't be undone.`:"Its photos are deleted too. This can't be undone.", "Keep it"],
+    ["Delete this job for good?", nQuotes?`Its ${nQuotes} ${nQuotes===1?"quote is":"quotes are"}, photos and messages are deleted too. This can't be undone.`:"Its photos and messages are deleted too. This can't be undone.", "Keep it"],
     "Yes, delete for good", true, ()=>deleteJob(j))},"Delete job"));
   if (j.status==="cancelled") actions.append(h("button",{class:"btn ghost",type:"button",onclick:()=>reopenJob(j)},"Reopen job"));
   box.append(actions, confirmBox);
@@ -679,6 +747,7 @@ async function deleteJob(j){
     const photos=(await S.db.collection("photos").where("jobId","==",j.id).limit(40).get()).docs.map(d=>d.data());
     for (const p of photos) await S.db.doc("photos/"+p.id).delete();
     if (S.reviews.some(r=>r.jobId===j.id)) await S.db.doc("reviews/"+j.id).delete();
+    for (const m of S.messages.filter(m=>m.jobId===j.id)) await S.db.doc("messages/"+m.id).delete();
     await S.db.doc("jobs/"+j.id).delete();
     toast("Job deleted."); go("myjobs");
   }catch(e){ toast("Couldn't delete the job. Try again."); render(); }
@@ -715,7 +784,9 @@ function viewFeed(){
         photoCount(j)?h("span",{class:"inline-ic",html:ICON.camera},`${photoCount(j)} before ${photoCount(j)===1?"photo":"photos"}`):null,
         j.closesAt?h("span",{},quotesClosed(j)?"Quotes closed":`Quotes close ${dayFmt(j.closesAt)}`):null):null,
       h("div",{class:"row foot"},h("div",{class:"meta",style:"font-size:13px"},myQ?`You quoted ${money(myQ.total)}`:`${qs.length} of ${MAX_QUOTES} quotes in`),
-        full?h("span",{class:"pill neutral"},"Full"):quotesClosed(j)?h("span",{class:"pill neutral"},"Closed"):h("a",{class:"btn"+(myQ?" ghost":""),href:"#quote-"+j.id},myQ?"Edit quote":"Quote"))));
+        h("div",{class:"manage-actions",style:"justify-content:flex-end"},
+          S.me?.id?msgBtn(j.id,S.me.id,msgsFor(j.id,S.me.id).length?"Messages":"Ask a question"):null,
+          full?h("span",{class:"pill neutral"},"Full"):quotesClosed(j)?h("span",{class:"pill neutral"},"Closed"):h("a",{class:"btn"+(myQ?" ghost":""),href:"#quote-"+j.id},myQ?"Edit quote":"Quote")))));
   }
   return col;
 }
@@ -738,7 +809,8 @@ function viewMyQuotes(){
       h("div",{class:"row meta"},h("span",{},j?`${j.trade} · ${j.suburb}`:""),h("span",{class:"pill "+st.cls},st.text)),
       h("div",{class:"row"},h("div",{class:"title"},j?j.title:"Removed job"),h("div",{class:"price num",style:"font-size:18px"},money(q.total))),
       won && j.status!=="cancelled" ? h("a",{class:"btn"+(j.status==="booked"?"":" ghost"),href:"#work-"+j.id,style:"align-self:flex-start"},j.status==="booked"?(j.changesNote?"See what to change":"Add after photos"):"Open job")
-      : j&&j.status==="open"&&!quotesClosed(j)?h("a",{class:"btn ghost",href:"#quote-"+j.id,style:"align-self:flex-start"},"Edit quote"):null));
+      : j&&j.status==="open"&&!quotesClosed(j)?h("a",{class:"btn ghost",href:"#quote-"+j.id,style:"align-self:flex-start"},"Edit quote"):null,
+      j?h("div",{class:"manage-actions"},msgBtn(j.id,q.tradieId,"Message the "+posterWord(j))):null));
   }
   return col;
 }
@@ -762,7 +834,8 @@ function viewBuilder(jobId){
     h("div",{class:"sub"},[j.trade,j.condition,j.when,j.budget!=="Not sure"?"Budget "+j.budget:null,j.closesAt?"Quotes close "+dayFmt(j.closesAt):null].filter(Boolean).join(" · ")),
     j.scope?.length?h("div",{class:"chips",style:"gap:6px"},j.scope.map(s=>h("span",{class:"pill neutral"},s))):null,
     j.notes?h("div",{style:"font-size:14px"},j.notes):null,
-    photoSlot(jobId,"before","Before photos")));
+    photoSlot(jobId,"before","Before photos"),
+    S.me?.id?h("div",{class:"manage-actions"},msgBtn(jobId,S.me.id,"Ask the "+posterWord(j)+" a question")):null));
   const form=h("form",{style:"display:flex;flex-direction:column;gap:16px",onsubmit:send});
   form.append(h("div",{class:"field"},h("label",{for:"b-biz"},"Business name"),
     h("input",{id:"b-biz",class:"input",required:true,maxlength:"60",placeholder:"e.g. Reid Property Services",value:q.business,oninput:e=>q.business=e.target.value})));
@@ -820,15 +893,15 @@ function viewBuilder(jobId){
 function viewPM(){
   const w=h("div",{class:"wide"});
   w.append(h("div",{class:"row",style:"flex-wrap:wrap;align-items:flex-end"},
-    h("div",{},h("div",{class:"label"},"Mahi for Property Managers · every job in this test"),h("h1",{style:"font-size:clamp(26px,4vw,32px)"},"Maintenance overview")),
+    h("div",{},h("div",{class:"label"},"Mahi for Property Managers · your portal"),h("h1",{style:"font-size:clamp(26px,4vw,32px)"},"Maintenance overview")),
     h("div",{style:"display:flex;gap:10px;flex-wrap:wrap"},
-      h("a",{class:"btn ghost",href:"#help"},"Help"),
       h("button",{class:"btn ghost",type:"button",onclick:()=>startPost("Painting")},"+ New job"),
       h("a",{class:"btn",href:"#worksheet",html:ICON.file},"Upload a work sheet"))));
   if (!S.ready && S.db){ w.append(loading()); return w; }
   // What needs the property manager's attention, on jobs they posted.
-  const mine=S.jobs.filter(j=>j.postedBy===S.me?.id);
+  const mine=S.jobs.filter(isMyJob);
   const needs=[];
+  for (const t of myThreads()) if (t.unread) needs.push([t.job, `${t.unread} new ${t.unread===1?"message":"messages"}`, "From "+businessOf(t.tradieId), "Reply", "#msg-"+t.key]);
   for (const j of mine){
     const n=quotesFor(j.id).length;
     if (j.status==="done") needs.push([j,"Ready to sign off","Check the before and after photos","Check the work"]);
@@ -836,24 +909,24 @@ function viewPM(){
     else if (j.status==="complete" && !S.reviews.some(r=>r.jobId===j.id)) needs.push([j,"Leave a review","Rate the tradie who did it","Review"]);
   }
   const sec1=h("section",{class:"card",style:"padding:20px;gap:12px"},h("h2",{class:"sec-h"},"Needs you"));
-  if (!needs.length) sec1.append(h("div",{class:"meta"}, mine.length?"Nothing to do right now. Quotes to compare and work to sign off show up here.":"Post a job or upload a work sheet. Quotes to compare and work to sign off show up here."));
-  else sec1.append(h("div",{class:"list"},needs.map(([j,what,sub,btn])=>h("div",{class:"card",style:"gap:6px"},
+  if (!needs.length) sec1.append(h("div",{class:"meta"}, mine.length?"Nothing to do right now. Quotes to compare, work to sign off and messages from tradies show up here.":"Post a job or upload a work sheet. Quotes to compare, work to sign off and messages from tradies show up here."));
+  else sec1.append(h("div",{class:"list"},needs.map(([j,what,sub,btn,href])=>h("div",{class:"card",style:"gap:6px"},
     h("div",{class:"row meta"},h("span",{},`${j.trade} · ${j.suburb}`),h("span",{class:"pill warn"},what)),
     h("div",{class:"title"},j.title), h("div",{class:"sub"},sub),
-    h("a",{class:"btn",href:"#quotes-"+j.id,style:"align-self:flex-start"},btn)))));
+    h("a",{class:"btn",href:href||"#quotes-"+j.id,style:"align-self:flex-start"},btn)))));
   w.append(sec1);
-  const open=S.jobs.filter(j=>j.status==="open"), awaiting=open.filter(j=>quotesFor(j.id).length), booked=S.jobs.filter(j=>["booked","done","complete"].includes(j.status));
-  const signoff=S.jobs.filter(j=>j.status==="done");
+  const open=mine.filter(j=>j.status==="open"), awaiting=open.filter(j=>quotesFor(j.id).length), booked=mine.filter(j=>["booked","done","complete"].includes(j.status));
+  const signoff=mine.filter(j=>j.status==="done");
   const spend=booked.reduce((a,j)=>a+(S.quotes.find(q=>q.id===j.acceptedQuote)?.total||0),0);
   w.append(h("div",{class:"stats"},
     h("div",{class:"stat"},h("div",{class:"meta",style:"font-size:13px"},"Open jobs"),h("b",{class:"num"},open.length)),
     h("div",{class:"stat hl"},h("div",{class:"meta",style:"font-size:13px"},"Quotes waiting for a decision"),h("b",{class:"num"},awaiting.length)),
     h("div",{class:"stat"},h("div",{class:"meta",style:"font-size:13px"},"Ready to sign off"),h("b",{class:"num"},signoff.length)),
     h("div",{class:"stat"},h("div",{class:"meta",style:"font-size:13px"},"Booked value (incl. GST)"),h("b",{class:"num"},money(spend)))));
-  const sec=h("section",{class:"card",style:"padding:20px;gap:12px"},h("h2",{class:"sec-h"},"All jobs"));
-  if (!S.jobs.length){ sec.append(h("div",{class:"empty"},"No jobs yet. Post one or upload a work sheet and it shows up here.")); w.append(sec); return w; }
+  const sec=h("section",{class:"card",style:"padding:20px;gap:12px"},h("h2",{class:"sec-h"},"Your jobs"));
+  if (!mine.length){ sec.append(h("div",{class:"empty"},"No jobs yet. Post one or upload a work sheet and it shows up here.")); w.append(sec); return w; }
   const tbody=h("tbody");
-  for (const j of S.jobs){
+  for (const j of mine){
     const st=jobStatus(j), qs=quotesFor(j.id), acc=qs.find(q=>q.id===j.acceptedQuote);
     tbody.append(h("tr",{},
       h("td",{style:"font-weight:600"},j.suburb),
@@ -867,6 +940,86 @@ function viewPM(){
     h("thead",{},h("tr",{},["Suburb","Job","Trade","Tradie","Status","Incl. GST"].map((t,i)=>h("th",{style:i===5?"text-align:right":""},t)))),tbody)));
   w.append(sec);
   return w;
+}
+
+// ---------- messages ----------
+function threadCard(t){
+  const side=mySide(), who = side==="tradie" ? cap(posterWord(t.job)) : businessOf(t.tradieId);
+  const mine=t.last.from===side;
+  return h("a",{class:"card thread-row",href:"#msg-"+t.key},
+    h("div",{class:"avatar"},side==="tradie"?(t.job.posterRole==="pm"?"PM":"C"):initials(who)),
+    h("div",{style:"min-width:0;flex:1;display:flex;flex-direction:column;gap:2px"},
+      h("div",{class:"row meta"},h("span",{style:"font-weight:700;color:var(--ink);font-size:15px"},who),h("span",{},ago(t.last.createdAt))),
+      h("div",{class:"sub",style:"white-space:nowrap;overflow:hidden;text-overflow:ellipsis"},`${t.job.title} · ${t.job.suburb}`),
+      h("div",{class:"last",style:t.unread?"color:var(--ink);font-weight:600":""},(mine?"You: ":"")+t.last.text)),
+    t.unread?h("span",{class:"badge","aria-label":t.unread+" unread"},t.unread):null);
+}
+function viewMessages(){
+  const col=h("div",{class:"col"});
+  const side=mySide();
+  col.append(h("div",{},h("h1",{style:"font-size:26px"},"Messages"),
+    h("div",{class:"sub"}, side==="tradie" ? "Chats with customers and property managers about their jobs."
+      : S.role==="pm" ? "Chats with tradies about your properties' jobs." : "Chats with tradies about your jobs.")));
+  if (!S.ready && S.db){ col.append(loading()); return col; }
+  const ts=myThreads();
+  if (!ts.length){ col.append(h("div",{class:"empty"},
+    side==="tradie" ? "No messages yet. Tap Ask a question on any job in Find jobs to message whoever posted it." : "No messages yet. Open a job and tap Message on a quote. Tradies' questions about your jobs show up here too.",
+    h("a",{class:"btn",href:side==="tradie"?"#feed":S.role==="pm"?"#pm":"#myjobs"},side==="tradie"?"Find jobs":S.role==="pm"?"Your jobs":"My jobs"))); return col; }
+  col.append(h("div",{class:"list"},ts.map(threadCard)));
+  return col;
+}
+function viewThread(rest){
+  const col=h("div",{class:"col narrow"});
+  const i=rest.indexOf("-"), jobId=rest.slice(0,i), key=rest.slice(i+1);
+  const side=mySide(), j=S.jobs.find(x=>x.id===jobId);
+  const tid = side==="tradie" ? (tidHash(S.me?.id)===key ? S.me.id : null) : tradieFromHash(key);
+  const back=h("button",{class:"back",type:"button","aria-label":"Back",html:ICON.back,onclick:()=>go("messages")});
+  const head=(title,sub)=>h("div",{class:"head"},back,h("div",{style:"min-width:0"},h("h1",{style:"font-size:21px"},title),sub?h("div",{class:"sub"},sub):null));
+  if (!S.ready && S.db){ col.append(head("Messages"),loading()); return col; }
+  if (!j){ col.append(head("Messages"),h("div",{class:"empty"},"This job has been deleted, so its messages are gone.")); return col; }
+  if (side==="poster" && !isMyJob(j)){ col.append(head("Messages"),h("div",{class:"empty"},
+    S.role==="pm"&&j.posterRole!=="pm" ? "This is a customer's job. Property managers and customers don't message each other." :
+    S.role==="customer"&&j.posterRole==="pm" ? "This job was posted by a property manager. Customers and property managers don't message each other." :
+    `Only the ${posterWord(j)} who posted this job can see these messages.`)); return col; }
+  if (!tid){ col.append(head("Messages"),h("div",{class:"empty"},side==="tradie"?"This chat belongs to another tradie.":"This conversation isn't available.")); return col; }
+  const k=threadKey(jobId,tid), other = side==="tradie" ? "The "+posterWord(j) : businessOf(tid);
+  col.append(head(side==="tradie" ? cap(posterWord(j)) : other, `${j.title} · ${j.suburb}`));
+  const q=S.quotes.find(q=>q.jobId===jobId&&q.tradieId===tid);
+  const link = side==="poster" ? h("a",{href:"#quotes-"+jobId},"Open the job"+(q?" and their quote":""))
+    : (q&&j.acceptedQuote===q.id) ? h("a",{href:"#work-"+jobId},"Open the job")
+    : j.status==="open"&&!quotesClosed(j) ? h("a",{href:"#quote-"+jobId},q?"Edit your quote":"Quote on this job") : null;
+  col.append(h("div",{class:"info",html:ICON.shield},h("div",{},
+    side==="tradie" ? `Only you and the ${posterWord(j)} see this chat. Other tradies can't.` : `Only you and ${other} see this chat. Other tradies can't.`,
+    q?` They quoted ${money(q.total)}.`:side==="poster"?" They haven't quoted yet.":"", link?" ":"", link)));
+  const ms=msgsFor(jobId,tid), list=h("div",{class:"thread","aria-live":"polite"});
+  if (!ms.length) list.append(h("div",{class:"empty"}, side==="tradie"
+    ? `Ask the ${posterWord(j)} anything about the job before you quote, like access, parking or what's included.`
+    : `Send ${other} a message about the job.`));
+  let lastDay="";
+  for (const m of ms){
+    const d=dayFmt(m.createdAt); if (d!==lastDay){ lastDay=d; list.append(h("div",{class:"meta",style:"text-align:center;font-size:12px;margin-top:6px"},d)); }
+    const me=m.from===side;
+    list.append(h("div",{class:"bubble "+(me?"me":"them")},m.text),
+      h("div",{class:"bubble-meta"+(me?" me":"")},(me?"You":m.from==="tradie"?(m.business||businessOf(tid)):cap(posterWord(j)))+" · "+new Date(m.createdAt).toLocaleTimeString("en-NZ",{hour:"numeric",minute:"2-digit"})));
+  }
+  col.append(list);
+  // Seen: kept per side, because one tester can play both sides on one device.
+  const seen=store.get("seen",{}); seen[k+":"+side]=Date.now(); store.set("seen",seen);
+  const ta=h("textarea",{id:"msg-text",class:"input",rows:"1",maxlength:"600","aria-label":"Message",placeholder:"Write a message",oninput:e=>{ S.msgDraft[k]=e.target.value; }});
+  ta.value=S.msgDraft[k]||"";
+  const btn=h("button",{class:"btn",type:"submit","aria-label":"Send",html:ICON.send});
+  const form=h("form",{class:"composer",onsubmit:async e=>{
+    e.preventDefault(); const text=ta.value.trim(); if (!text) return;
+    btn.disabled=true;
+    const m={id:newId("m"),jobId,tradieId:tid,from:side,by:S.me?.id||null,text:text.slice(0,600),createdAt:Date.now()};
+    if (side==="tradie") m.business=(q?.business||store.get("tradie",{}).business||"").slice(0,60);
+    try{ S.msgDraft[k]=""; await S.db.doc("messages/"+m.id).set(m); }
+    catch(err){ S.msgDraft[k]=text; btn.disabled=false; toast(err?.code==="quota_exceeded"?"This browser is out of space. Remove some photos and try again.":"Couldn't send. Try again."); }
+  }}, ta, btn);
+  ta.addEventListener("keydown",e=>{ if (e.key==="Enter" && !e.shiftKey && !e.isComposing){ e.preventDefault(); form.requestSubmit(); } });
+  col.append(form);
+  setTimeout(()=>{ window.scrollTo(0,document.body.scrollHeight); }, 0);
+  return col;
 }
 
 // ---------- photos (kept small, as JPEG text in the database, one photo per record) ----------
@@ -978,6 +1131,7 @@ function viewWork(id){
     h("div",{class:"sub"},[j.condition,j.when].filter(Boolean).join(" · ")),
     j.scope?.length?h("div",{class:"chips",style:"gap:6px"},j.scope.map(s=>h("span",{class:"pill neutral"},s))):null,
     j.notes?h("div",{style:"font-size:14px"},j.notes):null));
+  col.append(h("div",{class:"manage-actions"},msgBtn(id,S.me.id,"Message the "+posterWord(j))));
   if (j.status==="cancelled"){ col.append(h("div",{class:"empty"},"The customer cancelled this job.")); return col; }
   if (j.status==="booked" && j.changesNote) col.append(h("div",{class:"notice-box"},h("b",{},"Changes asked for: "),j.changesNote));
   col.append(gallery(ph.before,"Before photos") || h("div",{class:"meta"},"No before photos were added to this job."));
@@ -1344,7 +1498,7 @@ render();
     if (!db){ S.db=localDB(); S.me={id:localId()}; S.user=null; S.demo=true; $("#offline").hidden=false; }
     else S.db=db;
     db = S.db;
-    const got={jobs:false,quotes:false,reviews:false};
+    const got={jobs:false,quotes:false,reviews:false,messages:false};
     // Forms keep what the viewer is typing: live data updates wait until they leave the form.
     const done=()=>{ if(got.jobs&&got.quotes&&got.reviews) S.ready=true; render(); };
     const keepFocus = fn => { const a=document.activeElement; const id=a?.id; const pos=a?.selectionStart; fn(); if(id){ const el=document.getElementById(id); if(el){ el.focus(); try{ if(pos!=null) el.setSelectionRange(pos,pos);}catch(e){} } } };
@@ -1355,14 +1509,15 @@ render();
     watch("jobs", db.collection("jobs").orderBy("createdAt","desc").limit(300));
     watch("quotes", db.collection("quotes").limit(1000));
     watch("reviews", db.collection("reviews").limit(1000));
+    watch("messages", db.collection("messages").orderBy("createdAt","desc").limit(2000));
   }catch(e){ $("#offline").hidden=false; S.ready=true; render(); }
 })();
 
 // ---------- demo mode: outside Claude (e.g. GitHub Pages) data is kept in this browser only ----------
 function localId(){ let id=store.get("me",null); if(!id){ id=newId("u"); store.set("me",id); } return id; }
 function localDB(){
-  const data = store.get("demo",{jobs:{},quotes:{},reviews:{},photos:{}}), subs=[];
-  for (const c of ["jobs","quotes","reviews","photos"]) data[c]=data[c]||{};
+  const data = store.get("demo",{jobs:{},quotes:{},reviews:{},photos:{},messages:{}}), subs=[];
+  for (const c of ["jobs","quotes","reviews","photos","messages"]) data[c]=data[c]||{};
   // Throws when the browser is out of space (photos fill it fastest), so the page can say so.
   const save=()=>{ try{ localStorage.setItem("mahi:demo", JSON.stringify(data)); }catch(e){ throw {code:"quota_exceeded"}; } };
   const rows=(c,filters)=>Object.values(data[c]||{}).filter(v=>filters.every(([f,,val])=>v[f]===val))
